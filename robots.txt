@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eastsea-kr.github.io/sitemap.xml
