@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홀덤 학습판 사용법: 게임 설정부터 분석 탭, 학습 모드까지 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="텍사스 홀덤 텍스트 해설 학습판 사용법. 인원·칩·블라인드 상승·코치와 AI 강도 설정, 플레이어 표와 상태 칸, 내 패 분석과 중계 해설 탭, 베팅 버튼, 학습 모드와 복기, 카드 표시 방식.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/how-to-use.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="홀덤 학습판 사용법: 게임 설정부터 분석 탭, 학습 모드까지">
+<meta property="og:description" content="텍사스 홀덤 텍스트 해설 학습판 사용법. 인원·칩·블라인드 상승·코치와 AI 강도 설정, 플레이어 표와 상태 칸, 내 패 분석과 중계 해설 탭, 베팅 버튼, 학습 모드와 복기, 카드 표시 방식.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/how-to-use.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "홀덤 학습판 사용법: 게임 설정부터 분석 탭, 학습 모드까지", "item": "https://eastsea-kr.github.io/guides/holdem/how-to-use.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "홀덤 학습판 사용법: 게임 설정부터 분석 탭, 학습 모드까지", "description": "텍사스 홀덤 텍스트 해설 학습판 사용법. 인원·칩·블라인드 상승·코치와 AI 강도 설정, 플레이어 표와 상태 칸, 내 패 분석과 중계 해설 탭, 베팅 버튼, 학습 모드와 복기, 카드 표시 방식.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/how-to-use.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
+      <header class="page">
+        <h1>홀덤 학습판 사용법: 게임 설정부터 분석 탭, 학습 모드까지</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>홀덤 학습판은 컴퓨터 플레이어(봇)와 텍사스 홀덤을 치면서, 매 순간 확률 계산과 코치 해설을 볼 수 있는 학습 도구입니다. 이 글은 처음 여는 분이 화면의 각 부분이 무엇이고 어떻게 쓰는지 순서대로 설명합니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#settings">게임 설정</a></li>
+          <li><a href="#table">플레이어 표와 보드</a></li>
+          <li><a href="#tabs">내 패 분석과 중계·해설</a></li>
+          <li><a href="#bet">베팅 버튼</a></li>
+          <li><a href="#learn">학습 모드와 복기</a></li>
+          <li><a href="#view">카드 표시와 로그</a></li>
+          <li><a href="#mobile">휴대폰에서 쓰기</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="settings">게임 설정</h2>
+      <figure>
+        <img src="/guides/img/holdem-settings.webp" alt="게임 설정 패널: 게임, 블라인드, 난이도, 화면 네 묶음과 새 게임 시작 버튼" loading="lazy" width="1100">
+        <figcaption>위쪽의 ▶ 게임 설정을 누르면 열리는 설정 패널.</figcaption>
+      </figure>
+      <p>맨 위 줄 왼쪽의 <b>▶ 게임 설정</b>을 누르면 설정이 열리고, 오른쪽의 <b>족보 보기 ◀</b>를 누르면 족보 순위표가 열립니다. 설정은 네 묶음입니다.</p>
+      <table>
+        <thead><tr><th>묶음</th><th>항목</th><th>기본값과 설명</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">게임</td><td>인원</td><td>3~7명, 기본 5명(나 포함)</td></tr>
+          <tr><td>시작 칩</td><td>기본 2500</td></tr>
+          <tr><td>속도</td><td>봇이 행동하는 간격. 빠름·보통·느림</td></tr>
+          <tr><td rowspan="3">블라인드</td><td>SB / BB</td><td>기본 1 / 2</td></tr>
+          <tr><td>증가 배수</td><td>블라인드가 오를 때 곱하는 수. 기본 2(1/2 → 2/4 → 4/8). 0이면 오르지 않습니다.</td></tr>
+          <tr><td>증가 주기</td><td>딜러 버튼이 몇 바퀴 돌 때마다 오를지. 1~3바퀴, 기본 2바퀴</td></tr>
+          <tr><td rowspan="2">난이도</td><td>코치 강도</td><td>안전·신중·표준·적극·공격. 기본 표준. 높을수록 더 넓은 핸드로 참여·콜을 추천합니다.</td></tr>
+          <tr><td>AI 강도</td><td>입문·초급·중급·고급·고수. 기본 중급. 높을수록 봇이 규율 있게 칩니다(<a href="/guides/holdem/bot-styles.html">자세히</a>).</td></tr>
+          <tr><td rowspan="2">화면</td><td>카드UI</td><td>흑백문자(S3, HA) · 특수문자(♠3, ♥A, 기본) · 그림문자(카드 모양 유니코드)</td></tr>
+          <tr><td>로그</td><td>단판(지금 핸드만, 기본) · 전체(지금까지의 모든 기록)</td></tr>
+        </tbody>
+      </table>
+      <p><b>다음에도 이 설정 사용하기</b>를 체크하면 설정이 브라우저에 저장되어 다음에 열 때 그대로 복원됩니다. 설정을 마쳤으면 <b>새 게임 시작</b>을 누릅니다. 설정 값은 새 게임을 시작할 때 적용됩니다.</p>
+
+      <h2 id="table">플레이어 표와 보드</h2>
+      <figure>
+        <img src="/guides/img/holdem-screen.webp" alt="PC 화면: 왼쪽에 플레이어 표와 보드, 베팅 버튼, 내 패 분석, 오른쪽에 중계·해설 로그" loading="lazy" width="1280">
+        <figcaption>PC 화면. 왼쪽 위가 플레이어 표, 그 아래가 보드와 베팅 버튼, 내 패 분석이고 오른쪽이 중계·해설 로그입니다.</figcaption>
+      </figure>
+      <p>표 위의 정보 줄에는 핸드 번호, 진행 단계(프리플랍·플랍·턴·리버), 팟, 현재 베팅, 블라인드와 <b>다음 상승까지 남은 핸드 수</b>가 나옵니다.</p>
+      <ul>
+        <li><b>이름(포지션):</b> 나(UTG), 수아(BTN)처럼 이름 옆에 자리가 붙습니다. D는 딜러, ▶는 지금 행동할 차례입니다.</li>
+        <li><b>칩 · 베팅:</b> 남은 칩과 이번 라운드에 건 금액입니다. 핸드가 끝나면 베팅 칸에 그 판의 손익(+12, −11 등)이 표시됩니다.</li>
+        <li><b>상태:</b> 첫 줄에 지금 족보(원페어, 투페어…), 둘째 줄에 행동(콜, 레이즈 120, 폴드, 올인은 ↑)이 나옵니다. 쇼다운 뒤에는 WIN·LOSE·DRAW(팟을 나눈 경우)가 표시됩니다.</li>
+        <li><b>카드:</b> 내 카드는 항상 보이고, 상대 카드는 ?? 로 가려져 있다가 핸드가 끝나거나 학습 모드를 켜면 공개됩니다.</li>
+        <li>PC 화면에는 <b>성향</b>과 <b>투입</b>(이번 핸드에 넣은 총액) 열이 더 있습니다.</li>
+      </ul>
+      <p>표 아래 보드에는 공개된 공용 카드가 표시됩니다.</p>
+
+      <h2 id="tabs">내 패 분석과 중계·해설</h2>
+      <p><b>내 패 분석 · 코치</b>에는 지금 내 패에 대한 계산이 모두 나옵니다.</p>
+      <ul>
+        <li>내 손패와 <a href="/guides/holdem/chen-formula.html">첸 점수</a>(계산식과 등급 포함)</li>
+        <li>리버까지 노릴 수 있는 족보별 완성 확률</li>
+        <li><a href="/guides/holdem/outs.html">아웃츠</a>와 4·2 법칙</li>
+        <li>(2) 지금 내 족보, (1) 이 보드에서 가능한 최강 족보(넛), 그 사이에 있는 족보와 나를 이기는 상대 조합 비율</li>
+        <li><a href="/guides/holdem/equity.html">승률</a>, <a href="/guides/holdem/pot-odds.html">팟오즈</a>, <a href="/guides/holdem/coach.html">코치 추천</a>과 그 근거</li>
+      </ul>
+      <p><b>중계 · 해설</b>에는 모든 행동이 한 줄씩 쌓이고, 상대가 행동할 때마다 "└ 해설"이 붙어 왜 그렇게 했는지(필요 승률, 포지션, 성향)를 설명합니다. 내 행동에도 수학적으로 이득인지 손해인지, 코치 추천과 같은지 평가가 붙습니다. 새 카드가 깔릴 때는 보드 해설(플러시·스트레이트 가능성 등)과 나의 현재 상태도 정리됩니다.</p>
+      <p>PC에서는 두 영역이 나란히 보이고, 휴대폰에서는 탭으로 번갈아 봅니다. 탭을 바꿔도 보던 스크롤 위치가 그대로 유지됩니다.</p>
+
+      <h2 id="bet">베팅 버튼</h2>
+      <table>
+        <thead><tr><th>버튼</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td>+1BB · 1/2팟 · 팟 · 올인</td><td>금액 칸을 채우는 빠른 버튼. +1BB는 누를 때마다 1BB씩 늘립니다.</td></tr>
+          <tr><td>금액 칸</td><td>베팅·레이즈할 금액을 직접 입력합니다.</td></tr>
+          <tr><td>벳 / 레이즈</td><td>금액 칸의 금액으로 베팅하거나 레이즈합니다.</td></tr>
+          <tr><td>폴드 · 체크 / 콜</td><td>패를 접거나, 맞출 금액이 없으면 체크, 있으면 그 금액만큼 콜합니다.</td></tr>
+        </tbody>
+      </table>
+      <p>버튼 위의 <b>▼ 접기 / ▲ 열기</b> 줄에는 "▶ 내 차례 · 콜 4 (필요 승률 30.8%)"처럼 지금 상황이 함께 표시됩니다. 패널을 접어 두면 분석이나 로그를 더 넓게 볼 수 있습니다. 핸드가 끝나면 <b>다음 핸드 ▶</b> 버튼이 나옵니다.</p>
+
+      <h2 id="learn">학습 모드와 복기</h2>
+      <p>베팅 패널 줄 오른쪽의 <b>학습 모드</b>를 켜면 게임 중에도 상대의 카드가 보이고, 로그에 상대의 <b>속마음</b>(손패, 추정 승률, 판단 기준)이 함께 나옵니다. 켜고 끄면 지난 로그까지 바로 다시 그려집니다. 학습 모드를 켜지 않아도, 핸드가 끝날 때마다 <b>복기</b>에 모든 카드와 판단 근거가 공개됩니다.</p>
+      <div class="tip"><b>팁:</b> 처음에는 학습 모드를 켜고 봇이 어떤 카드로 어떻게 판단하는지 관찰해 보세요. 익숙해지면 끄고, 복기로 내 판단을 점검하는 방식이 좋습니다.</div>
+
+      <h2 id="view">카드 표시와 로그</h2>
+      <p>카드UI는 게임 중에 바꿔도 테이블, 보드, 분석, 이미 쌓인 로그까지 모두 새 방식으로 다시 그려집니다. 특수문자 모드에서는 ♥와 ♦가 빨간색입니다. 그림문자 모드는 카드 모양 글꼴을 파일 안에 넣어 두어 어느 기기에서나 같은 모양으로 보입니다. 로그를 단판으로 두어도 기록은 지워지지 않으니, 언제든 전체로 바꾸면 이전 핸드가 다시 보입니다.</p>
+
+      <h2 id="mobile">휴대폰에서 쓰기</h2>
+      <figure>
+        <img src="/guides/img/holdem-mobile.webp" alt="휴대폰 화면: 위에 플레이어 표와 보드, 가운데 내 패 분석 탭, 아래에 베팅 버튼이 고정된 모습" loading="lazy" width="390">
+        <figcaption>휴대폰 화면. 표와 보드, 베팅 버튼은 고정되고 가운데만 스크롤됩니다.</figcaption>
+      </figure>
+      <p>휴대폰에서는 위쪽(표·보드·탭)과 아래쪽(베팅 버튼)이 고정되고 가운데 분석·로그 영역만 스크롤됩니다. 새 게임을 시작하면 설정 패널은 자동으로 접힙니다. 베팅 버튼은 손가락으로 누르기 쉽게 크게 배치되어 있습니다.</p>
+
+      <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/holdem/equity.html">승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션</a></li>
+          <li><a href="/guides/holdem/pot-odds.html">팟오즈와 필요 승률: 콜이 이득인지 판단하는 법</a></li>
+          <li><a href="/guides/holdem/coach.html">코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
