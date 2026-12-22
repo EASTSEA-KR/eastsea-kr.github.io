@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="홀덤 학습판 코치 추천의 근거를 읽는 법. 공평 몫 대비 배수, 밸류 베팅 기준 1.5배와 75% 베팅 기준, 레이즈 기준, 실제 코치 해설을 한 줄씩 풀어 봅니다.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/coach.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준">
+<meta property="og:description" content="홀덤 학습판 코치 추천의 근거를 읽는 법. 공평 몫 대비 배수, 밸류 베팅 기준 1.5배와 75% 베팅 기준, 레이즈 기준, 실제 코치 해설을 한 줄씩 풀어 봅니다.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/coach.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준", "item": "https://eastsea-kr.github.io/guides/holdem/coach.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준", "description": "홀덤 학습판 코치 추천의 근거를 읽는 법. 공평 몫 대비 배수, 밸류 베팅 기준 1.5배와 75% 베팅 기준, 레이즈 기준, 실제 코치 해설을 한 줄씩 풀어 봅니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/coach.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
+      <header class="page">
+        <h1>코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>분석 탭의 코치는 매 순간 "벳 21", "콜", "폴드" 같은 추천과 함께 근거를 몇 줄 보여 줍니다. 코치는 <b>밸런스형 기준</b>에 설정한 <b>코치 강도</b>를 더해서 판단하며, 블러프는 하지 않고 계산대로만 추천합니다. 이 글은 그 근거를 읽는 법을 실제 예시로 설명합니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#example">실제 코치 해설 한 줄씩 읽기</a></li>
+          <li><a href="#rules">플랍 이후 판단 규칙</a></li>
+          <li><a href="#preflop">프리플랍 판단</a></li>
+          <li><a href="#levels">코치 강도</a></li>
+          <li><a href="#weak">코치의 약점</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="example">실제 코치 해설 한 줄씩 읽기</h2>
+      <pre style="white-space:pre-wrap;background:#f4f6f8;padding:12px 14px;border-radius:8px;font-size:0.92rem">승률: 39.8%  (상대 3명 무작위 핸드 가정, 공평 몫 25.0%)
+코치 추천: 벳 21
+· ♣J ♦8 → 현재 투페어 (8·6), 키커 J
+· 상대 3명 대비 추정 승률 39.8%
+· 공평 몫(1/4=25.0%) 대비 1.59배
+· 개선 아웃츠 4장
+· 기준(1.5배) 이상으로 강함 → 팟의 50% 밸류 베팅 (약한 핸드에게 콜을 받아 이득을 키움)</pre>
+      <ul>
+        <li><b>현재 투페어 (8·6), 키커 J:</b> 보드에 6이 두 장, 8이 한 장 있어서 내 8과 합쳐 8 페어 + 6 페어입니다. 다만 6 페어는 보드에 있어서 모든 상대가 똑같이 가집니다. 실제로 내가 만든 건 8 페어 하나라서, 보기보다 약한 투페어입니다.</li>
+        <li><b>추정 승률 39.8%:</b> 남은 카드를 무작위로 돌려 수천 번 끝까지 가 보고, 상대 3명을 모두 이긴 비율입니다(<a href="/guides/holdem/equity.html">승률 계산법</a>).</li>
+        <li><b>공평 몫 대비 1.59배:</b> 4명이니 공평 몫은 25%이고, 39.8 ÷ 25 = 1.59배입니다. 평균보다 약 1.6배 유리하다는 뜻입니다.</li>
+        <li><b>개선 아웃츠 4장:</b> 남은 8 두 장과 6 두 장은 모두 풀하우스를 만듭니다. J가 오면 J·8 투페어로 좋아지지만 족보는 여전히 투페어라 세지 않습니다.</li>
+        <li><b>기준(1.5배) 이상 → 팟의 50% 밸류 베팅:</b> 밸런스형은 공평 몫의 1.5배 이상이면 베팅합니다. 1.59배라 통과했고, 팟 42의 절반인 21을 추천했습니다.</li>
+      </ul>
+      <p><b>밸류 베팅</b>은 상대를 접게 하려는 베팅이 아니라, 나보다 약한 패(8보다 낮은 페어, 드로우 등)가 콜해서 칩을 더 넣게 하려는 베팅입니다. 앞서 있을 때 체크만 하면 이길 판에서 덜 벌게 됩니다.</p>
+      <div class="note"><b>같이 생각할 점:</b> 1.59배는 기준을 겨우 넘은 수준이라 '약간 앞선' 정도입니다. 이 보드에서 상대가 6을 한 장만 들고 있어도 트리플이라 나를 이깁니다. 내 베팅에 크게 레이즈로 받아치면 그런 패일 가능성이 크니, 내려놓을 준비를 하는 것이 좋습니다. 분석 탭의 "나를 이기는 상대 조합" 비율을 같이 보면 감이 옵니다.</div>
+
+      <h2 id="rules">플랍 이후 판단 규칙</h2>
+      <p>코치와 봇은 플랍 이후에 <b>배수 = 승률 × 남은 인원 수</b>(공평 몫 대비 배수)와 <a href="/guides/holdem/pot-odds.html">필요 승률</a>로 판단합니다. 밸런스형 코치의 기준은 다음과 같습니다.</p>
+      <table>
+        <thead><tr><th>상황</th><th>조건</th><th>추천</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2">아무도 베팅 안 함</td><td>배수 1.5 이상</td><td>밸류 베팅. 2.1배 이상이면 팟의 75%, 그 아래면 50%</td></tr>
+          <tr><td>배수 1.5 미만</td><td>체크 (팟을 작게 유지하고 공짜 카드를 봄)</td></tr>
+          <tr><td rowspan="4">상대가 베팅함</td><td>배수 2.1 이상이고 승률 > 필요 승률</td><td>레이즈</td></tr>
+          <tr><td>승률 ≥ 필요 승률 (+ 강도별 여유분)</td><td>콜</td></tr>
+          <tr><td>플랍, 아웃츠 8장 이상, 콜이 팟의 60% 이하, 승률이 필요 승률보다 7%p 이내로 모자람</td><td>콜 (임플라이드 오즈)</td></tr>
+          <tr><td>그 밖</td><td>폴드</td></tr>
+        </tbody>
+      </table>
+      <p>상대가 베팅했다면 상대 패가 강하다고 보고, 같은 라운드의 베팅·레이즈 1회마다 승률을 10%씩 깎은 값(최대 35%)으로 판단합니다.</p>
+
+      <h2 id="preflop">프리플랍 판단</h2>
+      <p>프리플랍에서는 승률 대신 <a href="/guides/holdem/chen-formula.html">첸 점수</a>를 포지션별 기준선과 비교합니다. 아무도 레이즈하지 않았으면 레이즈 기준 이상일 때 3BB(앞에 들어온 사람이 있으면 1명당 1BB 추가)로 오픈 레이즈, 참여 기준 이상이면 콜, 그 아래면 폴드를 추천합니다. BB에서 추가 비용이 없으면 체크로 플랍을 공짜로 봅니다.</p>
+
+      <h2 id="levels">코치 강도</h2>
+      <table>
+        <thead><tr><th>코치 강도</th><th>프리플랍 기준 완화</th><th>콜 여유분</th></tr></thead>
+        <tbody>
+          <tr><td>안전</td><td>0점</td><td>필요 승률 + 3%p</td></tr>
+          <tr><td>신중</td><td>0.75점</td><td>+ 1.5%p</td></tr>
+          <tr><td>표준 (기본)</td><td>1.5점</td><td>0</td></tr>
+          <tr><td>적극</td><td>2.25점</td><td>− 1.5%p</td></tr>
+          <tr><td>공격</td><td>3점</td><td>− 3%p</td></tr>
+        </tbody>
+      </table>
+      <p>강도가 높을수록 더 많은 핸드로 참여하고, 필요 승률보다 조금 모자라도 콜하라고 추천합니다. 어느 강도가 실제로 성적이 좋은지는 <a href="/guides/holdem/coach-simulation.html">시뮬레이션 결과</a>에서 볼 수 있습니다.</p>
+
+      <h2 id="weak">코치의 약점</h2>
+      <ul>
+        <li><b>블러프를 하지 않습니다.</b> 약한 패로 팟을 가져오는 이득이 없습니다.</li>
+        <li><b>큰 베팅에 콜이 많은 편입니다.</b> 승률을 무작위 핸드 기준으로 계산하고 레이즈 1회당 10%만 깎기 때문에, 탑페어 정도로 큰 베팅을 콜했다가 지는 경우가 나옵니다.</li>
+        <li><b>스택 깊이를 고려하지 않습니다.</b> 블라인드가 올라 칩이 BB 몇십 개로 줄어든 후반에도 초반과 같은 기준으로 추천합니다.</li>
+        <li><b>다인 팟에서 낙관적입니다.</b> 상대가 여러 명일수록 실제 상대 범위는 더 강한데, 이 보정이 부족합니다.</li>
+      </ul>
+      <p>코치 추천은 정답이 아니라 <b>계산 근거를 보여 주는 기준점</b>으로 활용하세요.</p>
+
+      <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/holdem/pot-odds.html">팟오즈와 필요 승률: 콜이 이득인지 판단하는 법</a></li>
+          <li><a href="/guides/holdem/bot-styles.html">상대 봇의 5가지 성향과 AI 강도</a></li>
+          <li><a href="/guides/holdem/coach-simulation.html">코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
