@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>아이디어 보드 저장과 백업: 브라우저 저장, 파일, Google 드라이브 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="아이디어 보드는 어디에 저장될까? 브라우저 자동 저장, 보드 탭, 파일로 저장·열기, Google 드라이브 연결과 다른 기기에서 이어 쓰기, 백업 요령.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/ideaboard-save-drive.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/#ideaboard">아이디어 보드</a></div>
+      <header class="page">
+        <h1>아이디어 보드 저장과 백업: 브라우저 저장, 파일, Google 드라이브</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>아이디어 보드는 회원가입이 없고 운영자 서버도 없습니다. 그렇다면 보드는 어디에 저장되고, 다른 컴퓨터에서는 어떻게 이어서 쓸 수 있을까요? 이 글은 세 가지 저장 방법과 각각의 장단점, 그리고 작업을 잃지 않기 위한 백업 요령을 설명합니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#browser">기본: 브라우저 자동 저장</a></li>
+          <li><a href="#tabs">보드 탭 관리</a></li>
+          <li><a href="#file">파일로 저장하고 열기</a></li>
+          <li><a href="#drive">Google 드라이브에 저장하기</a></li>
+          <li><a href="#compare">세 가지 방법 비교</a></li>
+          <li><a href="#backup">작업을 잃지 않는 요령</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="browser">기본: 브라우저 자동 저장</h2>
+      <p>보드를 고치면 그 즉시 지금 쓰는 브라우저 안에 자동으로 저장됩니다. 맨 아래 상태 줄에 "이 브라우저에 저장됨"이 보이면 저장된 것입니다. 창을 닫았다가 같은 컴퓨터, 같은 브라우저로 다시 열면 마지막 상태가 그대로 나옵니다.</p>
+      <div class="note"><b>주의:</b> 브라우저 저장은 그 브라우저에만 있습니다. 다른 컴퓨터나 다른 브라우저에서는 보이지 않고, 브라우저의 "인터넷 사용 기록 삭제"에서 사이트 데이터까지 지우면 함께 사라집니다. 시크릿(비공개) 창에서는 창을 닫으면 지워집니다.</div>
+
+      <h2 id="tabs">보드 탭 관리</h2>
+      <p>주제가 다르면 보드를 나눠 쓰는 게 편합니다. 탭 줄의 <b>+ 새 보드</b>로 보드를 추가하고, 탭 이름을 더블클릭해 이름을 바꿉니다. 탭의 × 를 누르면 보드를 닫는데, 내용이 있는 보드는 닫기 전에 확인 창이 뜹니다. 이때 기본으로 선택된 <b>파일로 저장하고 닫기</b>를 누르면 보드를 파일로 받아 둔 뒤 닫을 수 있습니다. 비어 있는 보드는 확인 없이 바로 닫힙니다.</p>
+
+      <h2 id="file">파일로 저장하고 열기</h2>
+      <ul>
+        <li><b>파일 → 이 보드를 파일로 저장:</b> 지금 보드를 <code>.json</code> 파일 하나로 받습니다.</li>
+        <li><b>파일 → 모든 보드를 파일로 저장:</b> 열려 있는 모든 보드를 한 파일로 받습니다.</li>
+        <li><b>파일 → 파일 열기:</b> 받아 둔 파일을 다시 불러옵니다. 다른 컴퓨터로 옮기거나 다른 사람에게 보드를 건넬 때도 이 방법을 씁니다.</li>
+      </ul>
+
+      <h2 id="drive">Google 드라이브에 저장하기</h2>
+      <p>여러 기기에서 같은 보드를 이어 쓰고 싶다면 Google 드라이브를 연결합니다.</p>
+      <ol>
+        <li><b>파일 → Google 드라이브에 연결</b>을 누릅니다.</li>
+        <li>Google 로그인 창에서 계정을 고르고 권한을 허락합니다.</li>
+        <li>내 드라이브에 <b>아이디어 보드</b> 폴더가 생기고, 보드마다 <code>보드 이름.json</code> 파일로 저장됩니다. 상태 줄에 "Google 드라이브에 저장됨"이 표시됩니다.</li>
+        <li>다른 컴퓨터나 휴대폰에서도 같은 계정으로 연결하면 보드를 불러와 합칩니다. 같은 보드를 양쪽에서 고쳤다면 마지막에 고친 쪽이 남습니다.</li>
+      </ol>
+      <p>아이디어 보드가 요청하는 권한은 <b>자신이 만든 파일에만 접근</b>하는 권한(drive.file) 하나뿐이라, 드라이브의 다른 파일은 볼 수 없습니다. 모든 처리는 내 브라우저와 Google 사이에서만 이루어지고 운영자에게는 아무것도 전달되지 않습니다. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.</p>
+      <ul>
+        <li>보드를 닫으면 드라이브의 파일은 휴지통으로 옮겨지므로 실수해도 되살릴 수 있습니다.</li>
+        <li>드라이브에 저장된 파일은 "파일로 저장"과 같은 형식이라, 드라이브에서 받아 <b>파일 열기</b>로 바로 열 수 있습니다.</li>
+        <li>약 1시간이 지나면 Google 로그인이 만료됩니다. 그동안 고친 내용은 브라우저에 저장되고, 상태 줄의 "눌러서 다시 연결"을 누르면 이어서 드라이브에 올라갑니다.</li>
+        <li><b>파일 → 드라이브 연결 끊기</b>로 언제든 연결을 끊을 수 있고, 보드는 브라우저와 드라이브 양쪽에 그대로 남습니다.</li>
+      </ul>
+
+      <h2 id="compare">세 가지 방법 비교</h2>
+      <table>
+        <thead><tr><th></th><th>브라우저 저장</th><th>파일 저장</th><th>Google 드라이브</th></tr></thead>
+        <tbody>
+          <tr><td>따로 할 일</td><td>없음 (자동)</td><td>필요할 때 직접 저장</td><td>처음 한 번 연결</td></tr>
+          <tr><td>다른 기기에서</td><td>안 보임</td><td>파일을 옮겨서 열기</td><td>같은 계정으로 연결하면 자동</td></tr>
+          <tr><td>브라우저 기록 삭제 시</td><td>사라짐</td><td>안전</td><td>안전</td></tr>
+          <tr><td>다른 사람에게 주기</td><td>불가</td><td>파일 전달</td><td>드라이브에서 파일 공유</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="backup">작업을 잃지 않는 요령</h2>
+      <ul>
+        <li>중요한 보드는 Google 드라이브를 연결해 두거나, 큰 작업을 마칠 때마다 <b>모든 보드를 파일로 저장</b>으로 받아 둡니다.</li>
+        <li>공용 컴퓨터에서는 작업이 끝나면 파일로 저장해 가져가고, 드라이브를 연결했다면 연결을 끊습니다.</li>
+        <li>실수로 지웠다면 바로 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌릴 수 있습니다.</li>
+      </ul>
+
+      <p><a class="btn" href="/ideaboard/">아이디어 보드 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/ideaboard-getting-started.html">아이디어 보드 시작하기: 객체 만들기부터 연결, 저장까지</a></li>
+          <li><a href="/guides/ideaboard-content-export.html">내용 채우고 밖으로 꺼내기: 메모·체크 상자·이미지, 개요와 발표 모드</a></li>
+          <li><a href="/guides/ideaboard-use-cases.html">아이디어 보드 활용 예시 5가지: 회의, 기획, 공부, 글쓰기, 할 일</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
