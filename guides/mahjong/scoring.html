@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>판과 부로 점수 계산하기: 부수 세는 법과 지불 금액 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="리치 마작 점수 계산법. 부수 세는 법(기본 20부, 멘젠 론, 쯔모, 커쯔·깡, 머리, 대기), 판과 부로 기본점 구하기, 만관·하네만·배만·삼배만·역만, 론과 쯔모 지불, 3인 마작, 연장(혼바).">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/mahjong/scoring.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="판과 부로 점수 계산하기: 부수 세는 법과 지불 금액">
+<meta property="og:description" content="리치 마작 점수 계산법. 부수 세는 법(기본 20부, 멘젠 론, 쯔모, 커쯔·깡, 머리, 대기), 판과 부로 기본점 구하기, 만관·하네만·배만·삼배만·역만, 론과 쯔모 지불, 3인 마작, 연장(혼바).">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/mahjong/scoring.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "마작", "item": "https://eastsea-kr.github.io/guides/mahjong/"}, {"@type": "ListItem", "position": 4, "name": "판과 부로 점수 계산하기: 부수 세는 법과 지불 금액", "item": "https://eastsea-kr.github.io/guides/mahjong/scoring.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "판과 부로 점수 계산하기: 부수 세는 법과 지불 금액", "description": "리치 마작 점수 계산법. 부수 세는 법(기본 20부, 멘젠 론, 쯔모, 커쯔·깡, 머리, 대기), 판과 부로 기본점 구하기, 만관·하네만·배만·삼배만·역만, 론과 쯔모 지불, 3인 마작, 연장(혼바).", "image": "https://eastsea-kr.github.io/assets/og/mahjong.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/mahjong/scoring.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/mahjong/">마작</a></div>
+      <header class="page">
+        <h1>판과 부로 점수 계산하기: 부수 세는 법과 지불 금액</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p class="lead">점수는 <b>판</b>(역의 크기)과 <b>부</b>(손 모양에 붙는 작은 점수)로 정해집니다. 분석기가 계산을 대신해 주지만, 원리를 알면 화면의 숫자가 왜 그렇게 나왔는지 이해할 수 있고 실전에서 대략 셈도 할 수 있습니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#fu">부수 세는 법</a></li>
+          <li><a href="#base">판과 부로 기본점 구하기</a></li>
+          <li><a href="#limit">만관 이상</a></li>
+          <li><a href="#pay">론과 쯔모, 누가 얼마를 내나</a></li>
+          <li><a href="#three">3인 마작</a></li>
+          <li><a href="#honba">연장(혼바)</a></li>
+          <li><a href="#ex">계산 예</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="fu">1. 부수 세는 법</h2>
+      <p>아래 항목을 모두 더한 뒤 <b>10 단위로 올림</b>합니다. 치토이츠는 항상 25부입니다.</p>
+      <table>
+        <thead><tr><th>항목</th><th>부</th></tr></thead>
+        <tbody>
+          <tr><td>기본</td><td>20</td></tr>
+          <tr><td>멘젠으로 론</td><td>+10</td></tr>
+          <tr><td>쯔모 (핀후가 아닐 때)</td><td>+2</td></tr>
+          <tr><td>커쯔 — 2~8 숫자패</td><td>밝은 커쯔(퐁) 2 · 어두운 커쯔 4</td></tr>
+          <tr><td>커쯔 — 1·9·자패</td><td>밝은 커쯔 4 · 어두운 커쯔 8</td></tr>
+          <tr><td>깡 — 2~8 숫자패</td><td>명깡 8 · 안깡 16</td></tr>
+          <tr><td>깡 — 1·9·자패</td><td>명깡 16 · 안깡 32</td></tr>
+          <tr><td>머리 — 삼원패, 자리 바람, 판 바람</td><td>각 +2 (자리 바람이 판 바람과 같으면 +4)</td></tr>
+          <tr><td>간짱·변짱·단기 대기</td><td>+2</td></tr>
+        </tbody>
+      </table>
+      <p>주의할 점이 두 가지 있습니다. 샤보 대기에서 <b>론으로 완성한 커쯔는 밝은 커쯔</b>로 칩니다(쯔모면 어두운 커쯔). 그리고 울었는데 부수가 하나도 붙지 않은 손을 론하면 20부가 아니라 <b>30부</b>로 계산합니다. 핀후 쯔모는 쯔모 2부가 붙지 않아 20부입니다.</p>
+
+      <h2 id="base">2. 판과 부로 기본점 구하기</h2>
+      <p>기본점 = 부 × 2<sup>(판 + 2)</sup> 입니다. 예를 들어 30부 3판이면 30 × 2<sup>5</sup> = 960점이 기본점입니다. 실제로 받는 점수는 이 기본점에 배수를 곱하고 100점 단위로 올립니다.</p>
+      <ul>
+        <li>자(子)가 론: 기본점 × 4</li>
+        <li>오야가 론: 기본점 × 6</li>
+      </ul>
+      <p>30부 3판 자 론이면 960 × 4 = 3,840 → <b>3,900점</b>입니다.</p>
+
+      <h2 id="limit">3. 만관 이상</h2>
+      <p>기본점이 2,000을 넘거나 5판 이상이면 부수와 상관없이 정해진 점수를 받습니다.</p>
+      <table>
+        <thead><tr><th>이름</th><th>판</th><th>자</th><th>오야</th></tr></thead>
+        <tbody>
+          <tr><td>만관</td><td>5 (또는 기본점 2,000 초과)</td><td>8,000</td><td>12,000</td></tr>
+          <tr><td>하네만</td><td>6~7</td><td>12,000</td><td>18,000</td></tr>
+          <tr><td>배만</td><td>8~10</td><td>16,000</td><td>24,000</td></tr>
+          <tr><td>삼배만</td><td>11~12</td><td>24,000</td><td>36,000</td></tr>
+          <tr><td>역만</td><td>13 이상 또는 역만 역</td><td>32,000</td><td>48,000</td></tr>
+        </tbody>
+      </table>
+      <p>더블 역만은 역만 점수의 두 배, 64,000점(오야 96,000점)입니다.</p>
+
+      <h2 id="pay">4. 론과 쯔모, 누가 얼마를 내나</h2>
+      <p><b>론</b>은 패를 버린 사람(방총자) 혼자 전액을 냅니다. <b>쯔모</b>는 나머지 사람이 나눠 냅니다.</p>
+      <ul>
+        <li>오야가 쯔모: 자 전원이 기본점 × 2씩(100점 단위 올림) 냅니다.</li>
+        <li>자가 쯔모: 오야는 기본점 × 2, 다른 자는 기본점 × 1씩 냅니다.</li>
+      </ul>
+      <p>점수 카드 아래쪽에 지불하는 사람별 금액이 따로 나오니, 실제 점수봉을 주고받을 때 그대로 보면 됩니다.</p>
+
+      <h2 id="three">5. 3인 마작</h2>
+      <p>마작 룰에서 3인을 고르면 지불 인원만 바뀝니다. 오야 쯔모는 자 2명이 내고, 자 쯔모는 오야와 나머지 자 1명이 냅니다. 사라진 한 명 몫은 받지 않으므로 쯔모 총점은 4인보다 적어집니다. 론은 4인과 같습니다.</p>
+
+      <h2 id="honba">6. 연장(혼바)</h2>
+      <p>연장이 쌓이면 화료할 때마다 추가 점수가 붙습니다. 연장 1개당 론은 <b>+300점</b>(방총자가 냄), 쯔모는 내는 사람마다 <b>+100점</b>씩입니다. 바람 정보 카드의 연장 숫자를 맞춰 두면 자동으로 더해집니다.</p>
+
+      <h2 id="ex">7. 계산 예</h2>
+      <p>자, 멘젠, 345만·678통·555삭 커쯔(손 안에서 모음)·77만 머리에 68삭을 들고 리치한 뒤, 7삭을 론했다고 해 봅시다.</p>
+      <ul>
+        <li>부: 기본 20 + 멘젠 론 10 + 어두운 커쯔(555삭) 4 + 간짱 2 = 36 → <b>40부</b></li>
+        <li>판: 리치 1 + 탄야오 1 = <b>2판</b></li>
+        <li>기본점: 40 × 2<sup>4</sup> = 640 → 자 론 640 × 4 = 2,560 → <b>2,600점</b></li>
+      </ul>
+      <p>분석기에 같은 손을 넣으면 같은 결과가 나옵니다. 직접 세어 본 뒤 화면과 비교해 보면 금방 익숙해집니다.</p>
+
+      <div class="note"><b>안내:</b> 마작 손패 분석기는 리치 마작의 규칙과 점수 계산을 익히기 위한 학습용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/mahjong/">마작 손패 분석기 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/mahjong/how-to-use.html">마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기</a></li>
+          <li><a href="/guides/mahjong/yaku.html">리치 마작 역 정리: 1판 역부터 역만까지</a></li>
+          <li><a href="/guides/mahjong/melds.html">울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
