@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상대 봇의 5가지 성향과 AI 강도 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="홀덤 학습판의 상대 봇 5가지 성향(타이트-공격형, 루즈-공격형, 타이트-수비형, 콜링스테이션, 밸런스형)의 특징과 상대하는 요령, AI 강도 5단계가 봇의 플레이를 어떻게 바꾸는지 설명합니다.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/bot-styles.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="상대 봇의 5가지 성향과 AI 강도">
+<meta property="og:description" content="홀덤 학습판의 상대 봇 5가지 성향(타이트-공격형, 루즈-공격형, 타이트-수비형, 콜링스테이션, 밸런스형)의 특징과 상대하는 요령, AI 강도 5단계가 봇의 플레이를 어떻게 바꾸는지 설명합니다.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/bot-styles.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "상대 봇의 5가지 성향과 AI 강도", "item": "https://eastsea-kr.github.io/guides/holdem/bot-styles.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "상대 봇의 5가지 성향과 AI 강도", "description": "홀덤 학습판의 상대 봇 5가지 성향(타이트-공격형, 루즈-공격형, 타이트-수비형, 콜링스테이션, 밸런스형)의 특징과 상대하는 요령, AI 강도 5단계가 봇의 플레이를 어떻게 바꾸는지 설명합니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/bot-styles.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
+      <header class="page">
+        <h1>상대 봇의 5가지 성향과 AI 강도</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>홀덤 학습판의 상대는 AI가 아니라 <b>정해진 규칙으로 판단하는 봇</b>입니다. 봇마다 성향이 있고, 게임을 시작할 때 무작위로 정해집니다. 첫 핸드의 로그에 "서연: 타이트-공격형 — 좋은 핸드만 골라 공격적으로 친다"처럼 상대 소개가 나오고, PC 화면에서는 표의 성향 열에서 계속 볼 수 있습니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#styles">5가지 성향</a></li>
+          <li><a href="#play">성향별 상대하는 요령</a></li>
+          <li><a href="#bluff">봇이 블러프하는 때</a></li>
+          <li><a href="#ai">AI 강도 5단계</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="styles">5가지 성향</h2>
+      <table>
+        <thead><tr><th>성향</th><th>설명</th><th>참여 / 레이즈 기준(첸 점수)</th><th>블러프</th><th>베팅 / 레이즈 배수</th></tr></thead>
+        <tbody>
+          <tr><td>타이트-공격형</td><td>좋은 핸드만 골라 공격적으로 친다</td><td>8 / 10</td><td>보통</td><td>1.5 / 2.0</td></tr>
+          <tr><td>루즈-공격형</td><td>많은 핸드로 자주 베팅·레이즈한다</td><td>6 / 8</td><td>많음</td><td>1.25 / 1.7</td></tr>
+          <tr><td>타이트-수비형</td><td>아주 강한 핸드만, 블러프는 거의 없다</td><td>9.5 / 11</td><td>거의 없음</td><td>1.8 / 2.4</td></tr>
+          <tr><td>콜링스테이션</td><td>웬만하면 따라오고 레이즈는 드물다</td><td>5 / 12</td><td>거의 없음</td><td>1.7 / 2.6</td></tr>
+          <tr><td>밸런스형</td><td>수학적 기준에 가깝게 친다 (코치도 이 기준)</td><td>7 / 9.5</td><td>보통</td><td>1.5 / 2.1</td></tr>
+        </tbody>
+      </table>
+      <p>참여·레이즈 기준은 <a href="/guides/holdem/chen-formula.html">첸 점수</a> 기준선의 기본값이고, 실제로는 포지션과 AI 강도에 따라 조정됩니다. 베팅·레이즈 배수는 플랍 이후 공평 몫의 몇 배 이상일 때 베팅·레이즈하는지입니다(<a href="/guides/holdem/coach.html">코치 추천 읽는 법</a>). 성향마다 콜에 요구하는 여유분도 다릅니다. 타이트-수비형은 필요 승률보다 6%p 더 높아야 콜하고, 콜링스테이션은 8%p 모자라도 콜합니다.</p>
+
+      <h2 id="play">성향별 상대하는 요령</h2>
+      <ul>
+        <li><b>타이트-공격형:</b> 이 봇이 레이즈하면 대개 강한 패입니다. 약한 패로 맞서지 말고, 내가 강할 때 그 공격성을 이용해 팟을 키우세요.</li>
+        <li><b>루즈-공격형:</b> 약한 패로도 자주 베팅하므로, 중간 정도의 패로도 콜할 만한 경우가 많습니다. 블러프를 가장 많이 하는 성향입니다.</li>
+        <li><b>타이트-수비형:</b> 거의 블러프하지 않습니다. 이 봇이 베팅하거나 레이즈하면 정말 강한 패라고 보고 쉽게 접는 것이 좋습니다. 반대로 이 봇이 체크하면 약하다는 신호입니다.</li>
+        <li><b>콜링스테이션:</b> 웬만하면 따라오지만 레이즈는 드뭅니다. 블러프는 잘 통하지 않으니, 강한 패로 꾸준히 밸류 베팅하는 것이 가장 효과적입니다.</li>
+        <li><b>밸런스형:</b> 코치와 같은 기준으로 칩니다. 분석 탭의 숫자로 이 봇의 판단을 거의 예측할 수 있습니다.</li>
+      </ul>
+      <div class="tip"><b>팁:</b> 학습 모드를 켜면 봇의 속마음(손패, 첸 점수, 기준선, 할인된 승률)이 로그에 나옵니다. 성향마다 같은 상황에서 판단이 어떻게 갈리는지 비교해 보세요.</div>
+
+      <h2 id="bluff">봇이 블러프하는 때</h2>
+      <ul>
+        <li><b>스틸:</b> 프리플랍에서 늦은 자리(CO, BTN)이고 앞사람이 모두 폴드했을 때, 약한 핸드로도 블라인드를 가져오려고 레이즈합니다.</li>
+        <li><b>세미 블러프:</b> 플랍 이후 아웃츠가 8장 이상인 드로우로 베팅합니다. 상대가 폴드하면 이득이고, 콜해도 맞으면 역전입니다.</li>
+        <li><b>블러프:</b> 상대가 2명 이하이고 모두 체크해서 약함을 보였을 때 팟을 가져오려고 베팅합니다.</li>
+      </ul>
+      <p>블러프는 성향별 빈도와 AI 강도에 따라 확률적으로 나옵니다. 코치는 블러프를 하지 않습니다.</p>
+
+      <h2 id="ai">AI 강도 5단계</h2>
+      <table>
+        <thead><tr><th>AI 강도</th><th>프리플랍 기준 완화</th><th>콜 여유분</th><th>블러프 빈도</th><th>승률 계산 횟수</th></tr></thead>
+        <tbody>
+          <tr><td>입문</td><td>3.5점</td><td>− 6%p</td><td>× 0.3</td><td>100번</td></tr>
+          <tr><td>초급</td><td>2.5점</td><td>− 3%p</td><td>× 0.6</td><td>250번</td></tr>
+          <tr><td>중급 (기본)</td><td>1.5점</td><td>0</td><td>× 1</td><td>500번</td></tr>
+          <tr><td>고급</td><td>1점</td><td>+ 1%p</td><td>× 1.3</td><td>800번</td></tr>
+          <tr><td>고수</td><td>0.5점</td><td>+ 2%p</td><td>× 1.6</td><td>1,200번</td></tr>
+        </tbody>
+      </table>
+      <p>AI 강도가 높을수록 봇이 <b>규율 있게</b> 칩니다. 핸드 선택이 엄격하고, 필요 승률을 지키며, 블러프를 더 쓰고, 승률 계산이 정확합니다. 강도가 낮으면 약한 핸드로 많이 참여하고, 필요 승률이 모자라도 콜하며, 계산이 부정확하고 블러프가 거의 없습니다. 처음에는 입문이나 초급으로 흐름을 익히고, 점점 올려 보세요.</p>
+
+      <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/holdem/chen-formula.html">첸 점수로 시작 핸드 고르기: 계산법과 포지션별 기준</a></li>
+          <li><a href="/guides/holdem/coach.html">코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</a></li>
+          <li><a href="/guides/holdem/coach-simulation.html">코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
