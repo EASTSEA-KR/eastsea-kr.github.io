@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="마작 손패 분석기의 화면 구성과 사용 순서. 룰·바람 설정, 사진 인식, 손패 확인, 울음 구역, 추천 버릴 패, 화료 옵션과 점수 확인까지.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/mahjong/how-to-use.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기">
+<meta property="og:description" content="마작 손패 분석기의 화면 구성과 사용 순서. 룰·바람 설정, 사진 인식, 손패 확인, 울음 구역, 추천 버릴 패, 화료 옵션과 점수 확인까지.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/mahjong/how-to-use.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "마작", "item": "https://eastsea-kr.github.io/guides/mahjong/"}, {"@type": "ListItem", "position": 4, "name": "마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기", "item": "https://eastsea-kr.github.io/guides/mahjong/how-to-use.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기", "description": "마작 손패 분석기의 화면 구성과 사용 순서. 룰·바람 설정, 사진 인식, 손패 확인, 울음 구역, 추천 버릴 패, 화료 옵션과 점수 확인까지.", "image": "https://eastsea-kr.github.io/assets/og/mahjong.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/mahjong/how-to-use.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/mahjong/">마작</a></div>
+      <header class="page">
+        <h1>마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p class="lead">마작 손패 분석기는 내 손패를 사진으로 찍으면 노릴 만한 역, 버리면 좋은 패, 완성했을 때의 점수를 알려 주는 도구입니다. 설치나 가입 없이 브라우저에서 바로 쓰고, 사진은 서버로 보내지 않고 내 기기 안에서 인식합니다. 이 글에서는 위에서 아래로 화면 순서를 따라 한 번 써 보는 흐름을 설명합니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#rules">마작 룰과 게임 진행</a></li>
+          <li><a href="#wind">바람 정보와 내 상태</a></li>
+          <li><a href="#photo">사진으로 손패 넣기</a></li>
+          <li><a href="#hand">손패와 현재 상태 확인</a></li>
+          <li><a href="#advice">추천 버릴 패와 노릴 역</a></li>
+          <li><a href="#win">완성했을 때: 화료 옵션과 점수</a></li>
+          <li><a href="#limit">알아 둘 한계</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="rules">1. 마작 룰과 게임 진행</h2>
+      <p>맨 위 <b>마작 룰</b> 카드에서 참가 인원(3인·4인)과 <b>2배역(더블 역만) 인정</b> 여부를 정합니다. 인원은 점수를 누가 얼마씩 내는지에만 영향을 주고, 패 구성은 4인 기준 그대로 계산합니다. 2배역을 켜면 대사희, 국사무쌍 13면 대기, 사암각 단기, 순정 구련보등을 역만 두 배로 계산합니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-rules.webp" alt="마작 룰 카드: 참가 인원과 2배역 설정" loading="lazy" width="760">
+        <figcaption>참가 인원과 2배역 인정 여부를 고르는 마작 룰 카드</figcaption>
+      </figure>
+      <p><b>게임 진행</b> 카드의 버튼 세 개는 판이 바뀔 때 설정을 한 번에 정리해 줍니다.</p>
+      <ul>
+        <li><b>새 게임</b>: 손패, 울음, 바람, 연장, 룰까지 처음 상태로 돌립니다.</li>
+        <li><b>연장</b>: 바람은 그대로 두고 연장(혼바)을 1 올립니다. 손패·울음·도라·리치 같은 이번 판 정보는 비웁니다.</li>
+        <li><b>턴넘기기</b>: 오야가 넘어갑니다. 자리 바람이 한 칸 앞으로 가고, 한 바퀴 돌아 내 자리가 다시 동이 되면 판 바람이 다음으로 넘어갑니다.</li>
+      </ul>
+      <figure>
+        <img src="/guides/img/mahjong-game.webp" alt="게임 진행 카드: 새 게임, 연장, 턴넘기기 버튼" loading="lazy" width="760">
+        <figcaption>판이 바뀔 때 쓰는 게임 진행 버튼</figcaption>
+      </figure>
+
+      <h2 id="wind">2. 바람 정보와 내 상태</h2>
+      <p>판 바람(장풍)과 자리 바람(자풍)을 고르고, 연장 횟수와 오야 여부, 멘젠 상태, 리치 선언 여부를 맞춥니다. 바람은 역패 판정과 부수에, 오야 여부와 연장은 지불 금액에 쓰입니다. 치·퐁·명깡으로 울었다면 멘젠을 꺼야 멘젠 전용 역이 빠집니다. 울음 구역에 세트를 넣으면 멘젠 여부는 대부분 자동으로 맞춰집니다.</p>
+
+      <h2 id="photo">3. 사진으로 손패 넣기</h2>
+      <p><b>손패 인식</b> 카드에서 카메라로 찍거나 사진을 올리면 <b>인식할 영역</b>을 지정하는 화면이 뜹니다. 파란 네모는 손패, 주황 네모는 울음 구역입니다. 네모를 패에 꼭 맞게 좁히고 <b>이 영역으로 인식</b>을 누르면 인식 결과가 손패와 울음 구역에 채워집니다. 잘 찍는 요령은 <a href="/guides/mahjong/photo-tips.html">사진 인식 가이드</a>에 따로 정리했습니다.</p>
+
+      <h2 id="hand">4. 손패와 현재 상태 확인</h2>
+      <p>인식이 끝나면 <b>현재 손패</b>에 패가 정렬되어 나옵니다. 잘못 읽힌 패가 있으면 그 패를 눌러 바로 고칠 수 있으니, 다음 단계로 가기 전에 실제 패와 한 번 비교해 주세요.</p>
+      <figure>
+        <img src="/guides/img/mahjong-hand.webp" alt="현재 손패 카드에 14장이 정렬된 모습" loading="lazy" width="760">
+        <figcaption>인식된 손패. 틀린 패는 눌러서 고칩니다</figcaption>
+      </figure>
+      <p><b>현재 상태</b> 카드는 장수와 텐파이까지 남은 단계(샹텐)를 한 줄로 알려 줍니다. 13장이면 "기다리는 중", 14장이면 "버릴 패를 고를 차례"로 보고 다음 카드들이 달라집니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-status.webp" alt="현재 상태 카드" loading="lazy" width="760">
+        <figcaption>손패 장수와 완성까지 남은 단계를 보여 주는 현재 상태 카드</figcaption>
+      </figure>
+
+      <h2 id="advice">5. 추천 버릴 패와 노릴 역</h2>
+      <p>14장이고 아직 완성이 아니면 <b>추천 버릴 패</b>가 순위와 함께 나옵니다. 각 항목에는 텐파이까지 몇 단계인지, 도움이 되는 패(유효패)가 몇 종 몇 장인지, 그 패를 버려도 되는 이유와 노릴 수 있는 역이 적혀 있습니다. 순위를 매기는 기준은 <a href="/guides/mahjong/discard.html">추천 버릴 패 읽는 법</a>에서 자세히 설명합니다. <b>노릴만한 역 후보</b> 카드는 지금 손패에서 가까운 역을 따로 모아 보여 줍니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-discard.webp" alt="추천 버릴 패 카드의 상위 순위 항목들" loading="lazy" width="760">
+        <figcaption>추천 버릴 패. 순위, 남은 단계, 유효패 장수, 이유가 함께 나옵니다</figcaption>
+      </figure>
+      <p>13장으로 텐파이가 되면 <b>텐파이 — 대기 패</b> 카드에 기다리는 패와 남은 장수, 그 패로 완성했을 때의 예상 판수가 나옵니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-wait.webp" alt="텐파이 대기 패 카드" loading="lazy" width="760">
+        <figcaption>텐파이일 때 기다리는 패와 예상 판수</figcaption>
+      </figure>
+
+      <h2 id="win">6. 완성했을 때: 화료 옵션과 점수</h2>
+      <p>14장이 완성 형태가 되면 <b>화료 옵션</b>이 열립니다. 마지막에 들어온 화료 패를 고르고, 론(상대가 버린 패로 완성)인지 쯔모(직접 뽑아 완성)인지, 도라와 깡 개수, 일발·영상개화 같은 상황역을 켜 주세요. 이런 정보는 사진만으로 알 수 없어서 직접 입력해야 합니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-complete.webp" alt="화료 옵션: 화료 패 선택, 론과 쯔모, 도라 개수" loading="lazy" width="760">
+        <figcaption>화료 패와 화료 방식, 도라 개수를 고르는 화료 옵션</figcaption>
+      </figure>
+      <p>그러면 <b>완성! 역과 점수</b> 카드에 성립한 역과 판수, 부수, 대기 형태, 최종 점수와 누가 얼마를 내는지가 나옵니다. 계산 방법은 <a href="/guides/mahjong/scoring.html">점수 계산 가이드</a>를 참고하세요.</p>
+      <figure>
+        <img src="/guides/img/mahjong-score.webp" alt="완성 역과 점수 카드: 대삼원 역만 32,000점" loading="lazy" width="760">
+        <figcaption>역만인 대삼원을 론으로 완성한 예. 자(子)는 32,000점입니다</figcaption>
+      </figure>
+
+      <h2 id="limit">7. 알아 둘 한계</h2>
+      <ul>
+        <li>다른 사람의 버림패와 울음패는 보지 않습니다. 남은 장수는 내 손패와 내 울음 세트만 빼고 센 값이라 실제보다 많게 나올 수 있습니다.</li>
+        <li>상대가 무엇을 기다리는지(방총 위험)는 판단하지 않습니다. 추천은 내 손의 속도와 점수만 기준으로 합니다.</li>
+        <li>일발, 해저로월, 천화처럼 사진에 드러나지 않는 상황은 직접 켜야 점수에 반영됩니다.</li>
+      </ul>
+
+      <div class="note"><b>안내:</b> 마작 손패 분석기는 리치 마작의 규칙과 점수 계산을 익히기 위한 학습용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/mahjong/">마작 손패 분석기 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/mahjong/photo-tips.html">손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정</a></li>
+          <li><a href="/guides/mahjong/discard.html">추천 버릴 패 읽는 법: 순위가 정해지는 네 가지 기준</a></li>
+          <li><a href="/guides/mahjong/scoring.html">판과 부로 점수 계산하기: 부수 세는 법과 지불 금액</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
