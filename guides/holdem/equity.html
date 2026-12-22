@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="홀덤 학습판의 승률(에퀴티)은 몬테카를로 시뮬레이션으로 계산합니다. 한 번의 시뮬레이션 과정, 비긴 판 처리, 공평 몫과 비교하는 법, 무작위 핸드 가정의 한계를 예시와 함께 설명합니다.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/equity.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션">
+<meta property="og:description" content="홀덤 학습판의 승률(에퀴티)은 몬테카를로 시뮬레이션으로 계산합니다. 한 번의 시뮬레이션 과정, 비긴 판 처리, 공평 몫과 비교하는 법, 무작위 핸드 가정의 한계를 예시와 함께 설명합니다.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/equity.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션", "item": "https://eastsea-kr.github.io/guides/holdem/equity.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션", "description": "홀덤 학습판의 승률(에퀴티)은 몬테카를로 시뮬레이션으로 계산합니다. 한 번의 시뮬레이션 과정, 비긴 판 처리, 공평 몫과 비교하는 법, 무작위 핸드 가정의 한계를 예시와 함께 설명합니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/equity.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
+      <header class="page">
+        <h1>승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>분석 탭의 "승률: 39.8%" 같은 숫자는 어떻게 나온 걸까요? 홀덤 학습판은 <b>몬테카를로 시뮬레이션</b>으로 승률을 계산합니다. 남은 카드를 무작위로 돌려 가상의 판을 수천 번 끝까지 진행해 보고, 그중 내가 이긴 비율을 승률로 보는 방식입니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#one">한 번의 시뮬레이션</a></li>
+          <li><a href="#example">예시로 계산해 보기</a></li>
+          <li><a href="#fair">공평 몫과 비교하기</a></li>
+          <li><a href="#counts">몇 번이나 돌릴까</a></li>
+          <li><a href="#limits">알아 둘 한계</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="one">한 번의 시뮬레이션</h2>
+      <ol>
+        <li><b>아직 안 보인 카드를 모읍니다.</b> 52장에서 내 손패 2장과 공개된 보드 카드를 뺀 나머지입니다.</li>
+        <li><b>섞어서 상대들에게 2장씩 나눠 줍니다.</b> 아직 남아 있는 상대 수만큼입니다.</li>
+        <li><b>보드의 빈칸을 채웁니다.</b> 플랍이면 턴과 리버 2장, 프리플랍이면 5장 전부입니다.</li>
+        <li><b>모두의 7장 중 가장 좋은 5장으로 족보를 비교합니다.</b></li>
+        <li><b>결과를 점수로 기록합니다.</b> 이기면 1점, 지면 0점, 비기면 나눠 가지므로 2명이 비기면 0.5점, 3명이 비기면 약 0.33점입니다.</li>
+      </ol>
+      <p>이 과정을 여러 번 반복해 <b>총점 ÷ 반복 횟수</b>를 승률로 보여 줍니다.</p>
+
+      <h2 id="example">예시로 계산해 보기</h2>
+      <p>손패가 ♠A ♠K이고 상대가 2명이라고 해 봅시다. 2,500번 돌려서 1,050번 이기고, 비긴 판(2명이 나눠 가짐)이 30번 있었다면</p>
+      <p style="text-align:center"><b>(1,050 + 30 × 0.5) ÷ 2,500 = 42.6%</b></p>
+      <p>가 승률입니다.</p>
+
+      <h2 id="fair">공평 몫과 비교하기</h2>
+      <p>승률만 봐서는 강한지 약한지 감이 잘 오지 않습니다. 사람이 많을수록 각자의 평균 승률이 낮아지기 때문입니다. 그래서 학습판은 <b>공평 몫</b>을 같이 보여 줍니다. 공평 몫은 모두의 패가 같다고 칠 때 각자의 몫으로, <b>1 ÷ (남은 인원 수)</b>입니다.</p>
+      <table>
+        <thead><tr><th>남은 인원(나 포함)</th><th>공평 몫</th></tr></thead>
+        <tbody>
+          <tr><td>2명</td><td>50.0%</td></tr>
+          <tr><td>3명</td><td>33.3%</td></tr>
+          <tr><td>4명</td><td>25.0%</td></tr>
+          <tr><td>5명</td><td>20.0%</td></tr>
+        </tbody>
+      </table>
+      <p>위 예시에서 3명이 남았다면 공평 몫은 33.3%이고, 42.6%는 그 <b>약 1.28배</b>입니다. 평균보다 강한 편이라는 뜻입니다. 코치와 봇은 이 배수를 기준으로 베팅할지 정합니다(<a href="/guides/holdem/coach.html">코치 추천 읽는 법</a>).</p>
+
+      <h2 id="counts">몇 번이나 돌릴까</h2>
+      <table>
+        <thead><tr><th>누가 쓰는 승률</th><th>반복 횟수</th></tr></thead>
+        <tbody>
+          <tr><td>분석 탭에 보이는 내 승률</td><td>2,500번</td></tr>
+          <tr><td>코치 추천</td><td>1,500번</td></tr>
+          <tr><td>봇 (AI 강도에 따라)</td><td>입문 100 · 초급 250 · 중급 500 · 고급 800 · 고수 1,200번</td></tr>
+        </tbody>
+      </table>
+      <p>반복 횟수가 적을수록 계산이 부정확해집니다. AI 강도가 낮은 봇이 가끔 엉뚱한 판단을 하는 이유 중 하나입니다. 시뮬레이션이라 같은 상황에서도 소수점 아래가 ±1%p 정도 흔들릴 수 있습니다.</p>
+      <p>참고로 분석 탭의 다른 확률들은 시뮬레이션이 아니라 <b>정확히 계산</b>합니다. 족보별 완성 확률은 플랍이면 남은 두 장의 조합 1,081가지를, 턴이면 46가지를 전부 세어 봅니다(프리플랍만 경우가 너무 많아 2만 번 시뮬레이션). 넛과 "나를 이기는 상대 조합"은 상대가 들 수 있는 2장 조합 약 1,000가지를 모두 대입해 비교합니다.</p>
+
+      <h2 id="limits">알아 둘 한계</h2>
+      <p>이 승률은 <b>상대가 아무 카드나 들고 있다고 가정</b>한 값입니다. 실제로는 크게 레이즈한 상대가 7-2 같은 약한 패를 들고 있을 가능성은 낮습니다. 그래서 상대가 크게 베팅했다면 실제 승률은 화면의 숫자보다 낮다고 보는 것이 안전합니다.</p>
+      <p>봇은 이 점을 반영해, 같은 라운드에 베팅이나 레이즈가 한 번 나올 때마다 자기 승률을 <b>10%씩 깎아서</b> 판단합니다(최대 35%). 학습 모드에서 속마음을 보면 "추정 승률 27.6% → 상대 베팅을 고려해 24.8%로 할인" 같은 줄을 볼 수 있습니다.</p>
+
+      <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/holdem/pot-odds.html">팟오즈와 필요 승률: 콜이 이득인지 판단하는 법</a></li>
+          <li><a href="/guides/holdem/outs.html">아웃츠와 4·2 법칙: 다음 카드로 패가 좋아질 확률</a></li>
+          <li><a href="/guides/holdem/coach.html">코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
