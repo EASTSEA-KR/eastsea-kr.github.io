@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과 - EASTSEA 웹 도구 모음</title>
-  <meta name="description" content="홀덤 학습판에서 코치 추천만 그대로 따르면 봇을 이길 수 있을까? 코치 강도 5단계 × AI 강도 5단계, 조합마다 400~500판씩 시뮬레이션한 평균 순위와 우승률, 해석을 정리했습니다.">
-  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/coach-simulation.html">
+  <title>코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="홀덤 학습판 코치 추천의 근거를 읽는 법. 공평 몫 대비 배수, 밸류 베팅 기준 1.5배와 75% 베팅 기준, 레이즈 기준, 실제 코치 해설을 한 줄씩 풀어 봅니다.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/coach.html">
   <link rel="stylesheet" href="/assets/site.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
      crossorigin="anonymous"></script>
@@ -13,16 +13,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="EASTSEA 웹 도구 모음">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과">
-<meta property="og:description" content="홀덤 학습판에서 코치 추천만 그대로 따르면 봇을 이길 수 있을까? 코치 강도 5단계 × AI 강도 5단계, 조합마다 400~500판씩 시뮬레이션한 평균 순위와 우승률, 해석을 정리했습니다.">
-<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/coach-simulation.html">
+<meta property="og:title" content="코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준">
+<meta property="og:description" content="홀덤 학습판 코치 추천의 근거를 읽는 법. 공평 몫 대비 배수, 밸류 베팅 기준 1.5배와 75% 베팅 기준, 레이즈 기준, 실제 코치 해설을 한 줄씩 풀어 봅니다.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/coach.html">
 <meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과", "item": "https://eastsea-kr.github.io/guides/holdem/coach-simulation.html"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과", "description": "홀덤 학습판에서 코치 추천만 그대로 따르면 봇을 이길 수 있을까? 코치 강도 5단계 × AI 강도 5단계, 조합마다 400~500판씩 시뮬레이션한 평균 순위와 우승률, 해석을 정리했습니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/coach-simulation.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준", "item": "https://eastsea-kr.github.io/guides/holdem/coach.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준", "description": "홀덤 학습판 코치 추천의 근거를 읽는 법. 공평 몫 대비 배수, 밸류 베팅 기준 1.5배와 75% 베팅 기준, 레이즈 기준, 실제 코치 해설을 한 줄씩 풀어 봅니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/coach.html"}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -30,10 +30,12 @@
   <nav class="site-nav" aria-label="사이트 메뉴">
     <a class="brand" href="/">EASTSEA 웹 도구</a>
     <div class="links">
-      <a href="/">도구</a>
+      <a href="/#mahjong">마작</a>
+      <a href="/#holdem">홀덤</a>
+      <a href="/#productivity">생산성</a>
       <a href="/guides/" aria-current="page">가이드</a>
-      <a href="/about.html">소개</a>
       <a href="/updates.html">업데이트</a>
+      <a href="/about.html">소개</a>
     </div>
   </nav>
 
@@ -42,88 +44,91 @@
     <article>
       <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
       <header class="page">
-        <h1>코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과</h1>
+        <h1>코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</h1>
         <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
       </header>
 
-      <p>"코치 추천대로만 치면 얼마나 이길까?" 개발 중에 이 질문에 답하려고, 게임 로직을 화면 없이 돌아가는 시뮬레이터로 옮겨 <b>코치 추천만 그대로 따르는 플레이어</b>를 봇들과 반복해서 대결시켰습니다. 코치 강도 5단계 × AI 강도 5단계, 25가지 조합을 조합마다 400~500판씩, 모두 1만 판 넘게 돌린 결과입니다.</p>
+      <p>분석 탭의 코치는 매 순간 "벳 21", "콜", "폴드" 같은 추천과 함께 근거를 몇 줄 보여 줍니다. 코치는 <b>밸런스형 기준</b>에 설정한 <b>코치 강도</b>를 더해서 판단하며, 블러프는 하지 않고 계산대로만 추천합니다. 이 글은 그 근거를 읽는 법을 실제 예시로 설명합니다.</p>
 
       <nav class="toc" aria-label="목차">
         <strong>목차</strong>
         <ol>
-          <li><a href="#setup">실험 조건</a></li>
-          <li><a href="#table">결과 표</a></li>
-          <li><a href="#summary">코치 강도별 평균</a></li>
-          <li><a href="#read">해석</a></li>
-          <li><a href="#use">학습판에 적용하기</a></li>
+          <li><a href="#example">실제 코치 해설 한 줄씩 읽기</a></li>
+          <li><a href="#rules">플랍 이후 판단 규칙</a></li>
+          <li><a href="#preflop">프리플랍 판단</a></li>
+          <li><a href="#levels">코치 강도</a></li>
+          <li><a href="#weak">코치의 약점</a></li>
         </ol>
       </nav>
 
-      <h2 id="setup">실험 조건</h2>
+      <h2 id="example">실제 코치 해설 한 줄씩 읽기</h2>
+      <pre style="white-space:pre-wrap;background:#f4f6f8;padding:12px 14px;border-radius:8px;font-size:0.92rem">승률: 39.8%  (상대 3명 무작위 핸드 가정, 공평 몫 25.0%)
+코치 추천: 벳 21
+· ♣J ♦8 → 현재 투페어 (8·6), 키커 J
+· 상대 3명 대비 추정 승률 39.8%
+· 공평 몫(1/4=25.0%) 대비 1.59배
+· 개선 아웃츠 4장
+· 기준(1.5배) 이상으로 강함 → 팟의 50% 밸류 베팅 (약한 핸드에게 콜을 받아 이득을 키움)</pre>
       <ul>
-        <li>5인 게임, 시작 칩 2500, 블라인드 1/2, 딜러 2바퀴마다 블라인드 2배</li>
-        <li>봇 4명의 성향은 판마다 무작위</li>
-        <li>코치 추천 행동과 금액을 매 순간 그대로 따름 (사람이 중간에 판단을 바꾸는 경우는 반영하지 않음)</li>
-        <li>코치의 승률 계산은 1,500번(실제 화면의 분석 탭은 2,500번이라 조금 더 정확)</li>
-        <li><b>대조군:</b> 같은 AI 강도의 밸런스형 봇이 그 자리에서 친 경우</li>
-        <li>평가 지표: <b>평균 순위</b>(5명 중 몇 등으로 끝났는지, 낮을수록 좋음, 기준선 3.0)와 <b>우승률</b>(기준선 20%)</li>
+        <li><b>현재 투페어 (8·6), 키커 J:</b> 보드에 6이 두 장, 8이 한 장 있어서 내 8과 합쳐 8 페어 + 6 페어입니다. 다만 6 페어는 보드에 있어서 모든 상대가 똑같이 가집니다. 실제로 내가 만든 건 8 페어 하나라서, 보기보다 약한 투페어입니다.</li>
+        <li><b>추정 승률 39.8%:</b> 남은 카드를 무작위로 돌려 수천 번 끝까지 가 보고, 상대 3명을 모두 이긴 비율입니다(<a href="/guides/holdem/equity.html">승률 계산법</a>).</li>
+        <li><b>공평 몫 대비 1.59배:</b> 4명이니 공평 몫은 25%이고, 39.8 ÷ 25 = 1.59배입니다. 평균보다 약 1.6배 유리하다는 뜻입니다.</li>
+        <li><b>개선 아웃츠 4장:</b> 남은 8 두 장과 6 두 장은 모두 풀하우스를 만듭니다. J가 오면 J·8 투페어로 좋아지지만 족보는 여전히 투페어라 세지 않습니다.</li>
+        <li><b>기준(1.5배) 이상 → 팟의 50% 밸류 베팅:</b> 밸런스형은 공평 몫의 1.5배 이상이면 베팅합니다. 1.59배라 통과했고, 팟 42의 절반인 21을 추천했습니다.</li>
       </ul>
+      <p><b>밸류 베팅</b>은 상대를 접게 하려는 베팅이 아니라, 나보다 약한 패(8보다 낮은 페어, 드로우 등)가 콜해서 칩을 더 넣게 하려는 베팅입니다. 앞서 있을 때 체크만 하면 이길 판에서 덜 벌게 됩니다.</p>
+      <div class="note"><b>같이 생각할 점:</b> 1.59배는 기준을 겨우 넘은 수준이라 '약간 앞선' 정도입니다. 이 보드에서 상대가 6을 한 장만 들고 있어도 트리플이라 나를 이깁니다. 내 베팅에 크게 레이즈로 받아치면 그런 패일 가능성이 크니, 내려놓을 준비를 하는 것이 좋습니다. 분석 탭의 "나를 이기는 상대 조합" 비율을 같이 보면 감이 옵니다.</div>
 
-      <h2 id="table">결과 표</h2>
-      <p>각 칸은 <b>평균 순위 (우승률)</b>입니다. 한 칸의 오차는 평균 순위 ±0.07, 우승률 ±2%p 안팎입니다.</p>
+      <h2 id="rules">플랍 이후 판단 규칙</h2>
+      <p>코치와 봇은 플랍 이후에 <b>배수 = 승률 × 남은 인원 수</b>(공평 몫 대비 배수)와 <a href="/guides/holdem/pot-odds.html">필요 승률</a>로 판단합니다. 밸런스형 코치의 기준은 다음과 같습니다.</p>
       <table>
-        <thead><tr><th>코치 \ AI</th><th>입문</th><th>초급</th><th>중급</th><th>고급</th><th>고수</th></tr></thead>
+        <thead><tr><th>상황</th><th>조건</th><th>추천</th></tr></thead>
         <tbody>
-          <tr><td>안전</td><td>2.44 (18.0%)</td><td>2.51 (20.0%)</td><td><b>2.68</b> (20.3%)</td><td>2.83 (21.3%)</td><td><b>2.81</b> (18.8%)</td></tr>
-          <tr><td>신중</td><td><b>2.36</b> (24.5%)</td><td><b>2.50</b> (26.5%)</td><td>2.75 (24.0%)</td><td><b>2.70</b> (27.3%)</td><td>2.90 (22.0%)</td></tr>
-          <tr><td>표준</td><td>2.49 (22.6%)</td><td>2.61 (28.2%)</td><td>2.79 (24.3%)</td><td>2.85 (22.3%)</td><td>2.85 (27.5%)</td></tr>
-          <tr><td>적극</td><td>2.60 (26.0%)</td><td>2.78 (26.8%)</td><td>2.89 (23.0%)</td><td>3.06 (20.5%)</td><td>3.07 (23.8%)</td></tr>
-          <tr><td>공격</td><td>2.72 (23.2%)</td><td>2.75 (24.6%)</td><td>3.10 (22.8%)</td><td>3.18 (22.3%)</td><td>3.08 (23.3%)</td></tr>
-          <tr><td>대조군(봇)</td><td>2.85 (23.5%)</td><td>2.82 (22.5%)</td><td>2.87 (25.3%)</td><td>2.85 (24.3%)</td><td>2.95 (18.8%)</td></tr>
+          <tr><td rowspan="2">아무도 베팅 안 함</td><td>배수 1.5 이상</td><td>밸류 베팅. 2.1배 이상이면 팟의 75%, 그 아래면 50%</td></tr>
+          <tr><td>배수 1.5 미만</td><td>체크 (팟을 작게 유지하고 공짜 카드를 봄)</td></tr>
+          <tr><td rowspan="4">상대가 베팅함</td><td>배수 2.1 이상이고 승률 > 필요 승률</td><td>레이즈</td></tr>
+          <tr><td>승률 ≥ 필요 승률 (+ 강도별 여유분)</td><td>콜</td></tr>
+          <tr><td>플랍, 아웃츠 8장 이상, 콜이 팟의 60% 이하, 승률이 필요 승률보다 7%p 이내로 모자람</td><td>콜 (임플라이드 오즈)</td></tr>
+          <tr><td>그 밖</td><td>폴드</td></tr>
         </tbody>
       </table>
-      <p>굵은 숫자는 AI 강도별 평균 순위 1위입니다.</p>
+      <p>상대가 베팅했다면 상대 패가 강하다고 보고, 같은 라운드의 베팅·레이즈 1회마다 승률을 10%씩 깎은 값(최대 35%)으로 판단합니다.</p>
 
-      <h2 id="summary">코치 강도별 평균</h2>
-      <p>칸 하나보다 다섯 AI 강도의 평균을 보는 편이 안정적입니다.</p>
+      <h2 id="preflop">프리플랍 판단</h2>
+      <p>프리플랍에서는 승률 대신 <a href="/guides/holdem/chen-formula.html">첸 점수</a>를 포지션별 기준선과 비교합니다. 아무도 레이즈하지 않았으면 레이즈 기준 이상일 때 3BB(앞에 들어온 사람이 있으면 1명당 1BB 추가)로 오픈 레이즈, 참여 기준 이상이면 콜, 그 아래면 폴드를 추천합니다. BB에서 추가 비용이 없으면 체크로 플랍을 공짜로 봅니다.</p>
+
+      <h2 id="levels">코치 강도</h2>
       <table>
-        <thead><tr><th>코치 강도</th><th>평균 순위</th><th>우승률</th></tr></thead>
+        <thead><tr><th>코치 강도</th><th>프리플랍 기준 완화</th><th>콜 여유분</th></tr></thead>
         <tbody>
-          <tr><td>안전</td><td>2.65</td><td>19.7%</td></tr>
-          <tr><td>신중</td><td><b>2.64</b></td><td>24.9%</td></tr>
-          <tr><td>표준</td><td>2.72</td><td><b>25.0%</b></td></tr>
-          <tr><td>적극</td><td>2.88</td><td>24.0%</td></tr>
-          <tr><td>공격</td><td>2.97</td><td>23.2%</td></tr>
-          <tr><td>대조군</td><td>2.87</td><td>22.9%</td></tr>
+          <tr><td>안전</td><td>0점</td><td>필요 승률 + 3%p</td></tr>
+          <tr><td>신중</td><td>0.75점</td><td>+ 1.5%p</td></tr>
+          <tr><td>표준 (기본)</td><td>1.5점</td><td>0</td></tr>
+          <tr><td>적극</td><td>2.25점</td><td>− 1.5%p</td></tr>
+          <tr><td>공격</td><td>3점</td><td>− 3%p</td></tr>
         </tbody>
       </table>
+      <p>강도가 높을수록 더 많은 핸드로 참여하고, 필요 승률보다 조금 모자라도 콜하라고 추천합니다. 어느 강도가 실제로 성적이 좋은지는 <a href="/guides/holdem/coach-simulation.html">시뮬레이션 결과</a>에서 볼 수 있습니다.</p>
 
-      <h2 id="read">해석</h2>
+      <h2 id="weak">코치의 약점</h2>
       <ul>
-        <li><b>신중이 가장 안정적입니다.</b> AI 다섯 단계 중 세 곳에서 평균 순위 1위이고, 나머지도 근소한 2위입니다. 우승률도 약 25%로 최상위권입니다.</li>
-        <li><b>안전은 순위는 좋은데 우승률이 낮습니다(약 20%).</b> 너무 조심해서 살아남기는 잘하지만 1등은 잘 못 합니다.</li>
-        <li><b>기본값인 표준은 신중과 거의 비슷합니다.</b> 평균 순위 차이 0.08은 오차 경계선입니다.</li>
-        <li><b>적극과 공격은 대조군과 같거나 나쁩니다.</b> 느슨하게 많이 따라가는 방식은 어느 AI 강도에서도 이득이 없었습니다. 코치 강도가 높을수록 칩 변동이 커져 게임도 빨리 끝났습니다.</li>
-        <li><b>AI가 강해질수록 코치의 이점이 줄어듭니다.</b> 신중의 대조군 대비 순위 이득이 AI 입문부터 고수까지 차례로 0.50 → 0.33 → 0.12 → 0.15 → 0.05였습니다. 고급·고수 봇을 상대로는 코치 추천만 따라서는 봇과 거의 차이가 없습니다.</li>
+        <li><b>블러프를 하지 않습니다.</b> 약한 패로 팟을 가져오는 이득이 없습니다.</li>
+        <li><b>큰 베팅에 콜이 많은 편입니다.</b> 승률을 무작위 핸드 기준으로 계산하고 레이즈 1회당 10%만 깎기 때문에, 탑페어 정도로 큰 베팅을 콜했다가 지는 경우가 나옵니다.</li>
+        <li><b>스택 깊이를 고려하지 않습니다.</b> 블라인드가 올라 칩이 BB 몇십 개로 줄어든 후반에도 초반과 같은 기준으로 추천합니다.</li>
+        <li><b>다인 팟에서 낙관적입니다.</b> 상대가 여러 명일수록 실제 상대 범위는 더 강한데, 이 보정이 부족합니다.</li>
       </ul>
-      <p>즉 코치는 "봇 평균보다 약간 나은 수준"이고, 강한 봇을 이기려면 코치의 숫자를 바탕으로 <b>상대 성향과 베팅 크기를 읽는 판단</b>이 더해져야 합니다. 코치가 블러프를 하지 않고, 큰 베팅에 콜이 많은 편이라는 <a href="/guides/holdem/coach.html">약점</a>이 원인일 수 있습니다(이번 실험에서 따로 떼어 검증하지는 않았습니다).</p>
+      <p>코치 추천은 정답이 아니라 <b>계산 근거를 보여 주는 기준점</b>으로 활용하세요.</p>
 
-      <h2 id="use">학습판에 적용하기</h2>
-      <ul>
-        <li>이기는 것이 목적이라면 게임 설정에서 <b>코치 강도를 신중</b>으로 두는 것을 고려해 볼 만합니다. 표준과 차이가 크지 않으니 그대로 두어도 손해는 거의 없습니다.</li>
-        <li>처음 배울 때는 AI 강도를 입문·초급으로 두고 코치를 따라 치며 흐름을 익히고, 익숙해지면 AI 강도를 올려 코치와 다른 판단을 시도해 보세요.</li>
-        <li>코치와 다르게 친 핸드는 복기에서 결과를 확인하면 좋은 공부가 됩니다.</li>
-      </ul>
-
+      <p class="tools"><b>직접 해 보기:</b> <a href="/holdem/">홀덤 학습판</a></p>
       <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
       <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
 
       <section class="related">
         <h2>함께 보면 좋은 글</h2>
         <ul>
-          <li><a href="/guides/holdem/equity.html">승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션</a></li>
-          <li><a href="/guides/holdem/coach.html">코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</a></li>
+          <li><a href="/guides/holdem/pot-odds.html">팟오즈와 필요 승률: 콜이 이득인지 판단하는 법</a></li>
           <li><a href="/guides/holdem/bot-styles.html">상대 봇의 5가지 성향과 AI 강도</a></li>
+          <li><a href="/guides/holdem/coach-simulation.html">코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과</a></li>
         </ul>
       </section>
     </article>
