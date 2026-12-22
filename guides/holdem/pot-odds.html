@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>팟오즈와 필요 승률: 콜이 이득인지 판단하는 법 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="필요 승률 = 콜 금액 ÷ (현재 팟 + 콜 금액). 홀덤에서 콜이 장기적으로 이득인지 판단하는 팟오즈를 예시로 설명하고, 프리플랍에서 이 숫자가 과장되는 이유와 임플라이드 오즈를 다룹니다.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/pot-odds.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="팟오즈와 필요 승률: 콜이 이득인지 판단하는 법">
+<meta property="og:description" content="필요 승률 = 콜 금액 ÷ (현재 팟 + 콜 금액). 홀덤에서 콜이 장기적으로 이득인지 판단하는 팟오즈를 예시로 설명하고, 프리플랍에서 이 숫자가 과장되는 이유와 임플라이드 오즈를 다룹니다.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/pot-odds.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "팟오즈와 필요 승률: 콜이 이득인지 판단하는 법", "item": "https://eastsea-kr.github.io/guides/holdem/pot-odds.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "팟오즈와 필요 승률: 콜이 이득인지 판단하는 법", "description": "필요 승률 = 콜 금액 ÷ (현재 팟 + 콜 금액). 홀덤에서 콜이 장기적으로 이득인지 판단하는 팟오즈를 예시로 설명하고, 프리플랍에서 이 숫자가 과장되는 이유와 임플라이드 오즈를 다룹니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/pot-odds.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
+      <header class="page">
+        <h1>팟오즈와 필요 승률: 콜이 이득인지 판단하는 법</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>상대가 베팅했을 때 콜할지 말지는 "이길 것 같은가"가 아니라 "이 가격에 콜하는 것이 장기적으로 이득인가"로 판단합니다. 그 기준이 <b>팟오즈</b>, 학습판에서는 <b>필요 승률</b>이라는 이름으로 보여 주는 숫자입니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#formula">계산식</a></li>
+          <li><a href="#why">왜 이것이 기준이 될까</a></li>
+          <li><a href="#compare">승률과 비교하기</a></li>
+          <li><a href="#preflop">프리플랍에서는 과장된다</a></li>
+          <li><a href="#implied">임플라이드 오즈</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="formula">계산식</h2>
+      <p style="text-align:center"><b>필요 승률 = 콜 금액 ÷ (현재 팟 + 콜 금액)</b></p>
+      <p>예를 들어 팟이 100이고 상대가 50을 걸었다면, 50을 내고 이기면 150을 가져갑니다. 필요 승률은 50 ÷ 150 = <b>33.3%</b>입니다.</p>
+
+      <h2 id="why">왜 이것이 기준이 될까</h2>
+      <p>블라인드만 깔린 상황을 예로 들어 봅시다. 팟이 SB 1 + BB 2 = 3이고, 콜하려면 2를 내야 합니다. 필요 승률은 2 ÷ (3 + 2) = 40%입니다. 이 상황을 10번 반복한다고 생각해 보면</p>
+      <ul>
+        <li>매번 2씩, 총 20을 냅니다.</li>
+        <li>승률이 40%면 4번 이기고, 한 번에 5씩 총 20을 가져옵니다. 딱 본전입니다.</li>
+        <li>40%보다 높으면 이득이고, 낮으면 손해입니다.</li>
+      </ul>
+      <p>그래서 필요 승률은 <b>손익분기점</b>입니다.</p>
+
+      <h2 id="compare">승률과 비교하기</h2>
+      <p>분석 탭에는 내 승률과 필요 승률이 함께 나옵니다. <b>내 승률 ≥ 필요 승률</b>이면 콜이 장기적으로 이득이고, 낮으면 손해입니다. 봇도 플랍 이후에는 실제로 이 두 숫자를 비교해 콜과 폴드를 정합니다. 다만 성향마다 <b>여유분</b>이 달라서, 신중한 봇은 승률이 필요 승률보다 조금 높아도 폴드하고, 콜링스테이션 같은 봇은 조금 모자라도 콜합니다. 그럴 때 해설에는 "필요 승률보다 높긴 하지만, 성향상 여유분을 더 요구해서 폴드"라고 나옵니다.</p>
+
+      <h2 id="preflop">프리플랍에서는 과장된다</h2>
+      <p>프리플랍의 필요 승률은 실제보다 높게 나옵니다. 지금 팟에는 블라인드 3밖에 없지만, 실제로는 뒤에 사람들이 콜하면 팟이 커지고 플랍 이후에 더 받아낼 수도 있기 때문입니다. 5명이 각자 무작위 패를 들고 있으면 평균 승률은 20%밖에 안 되는데, 40%를 넘어야만 참여한다면 거의 모든 패를 버려야 합니다.</p>
+      <p>그래서 봇은 프리플랍에서 필요 승률 대신 <a href="/guides/holdem/chen-formula.html">첸 점수</a>가 포지션별 기준선을 넘는지로 판단합니다. 프리플랍 폴드 해설에 필요 승률이 아니라 "시작 핸드 점수가 이 포지션 기준에 못 미침"이 나오는 이유입니다. 반대로 <b>플랍 이후의 필요 승률은 그대로 믿어도 됩니다.</b></p>
+
+      <h2 id="implied">임플라이드 오즈</h2>
+      <p>플러시나 스트레이트 드로우처럼 "맞으면 크게 이기는" 패는 당장 승률이 필요 승률보다 조금 모자라도 콜할 가치가 있습니다. 맞았을 때 상대에게서 더 받아낼 수 있기 때문인데, 이를 <b>임플라이드 오즈</b>라고 합니다. 학습판의 봇도 플랍에서 아웃츠가 8장 이상이고, 콜 금액이 팟의 60% 이하이며, 승률이 필요 승률보다 7%p 이내로 모자랄 때는 콜합니다. 해설에는 "당장 승률은 살짝 모자라지만 드로우가 맞으면 더 받아낼 수 있음(임플라이드 오즈) → 콜"로 나옵니다.</p>
+      <div class="tip"><b>팁:</b> 상대가 크게 베팅해서 턴에 비싼 값을 내야 리버를 볼 수 있다면, 리버까지 확률이 아니라 <b>다음 한 장의 확률</b>과 팟오즈를 비교하는 것이 맞습니다(<a href="/guides/holdem/outs.html">아웃츠와 4·2 법칙</a>).</div>
+
+      <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/holdem/equity.html">승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션</a></li>
+          <li><a href="/guides/holdem/outs.html">아웃츠와 4·2 법칙: 다음 카드로 패가 좋아질 확률</a></li>
+          <li><a href="/guides/holdem/coach.html">코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
