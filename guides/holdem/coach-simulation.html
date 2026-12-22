@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="홀덤 학습판에서 코치 추천만 그대로 따르면 봇을 이길 수 있을까? 코치 강도 5단계 × AI 강도 5단계, 조합마다 400~500판씩 시뮬레이션한 평균 순위와 우승률, 해석을 정리했습니다.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/holdem/coach-simulation.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과">
+<meta property="og:description" content="홀덤 학습판에서 코치 추천만 그대로 따르면 봇을 이길 수 있을까? 코치 강도 5단계 × AI 강도 5단계, 조합마다 400~500판씩 시뮬레이션한 평균 순위와 우승률, 해석을 정리했습니다.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/holdem/coach-simulation.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/holdem.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "텍사스 홀덤", "item": "https://eastsea-kr.github.io/guides/holdem/"}, {"@type": "ListItem", "position": 4, "name": "코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과", "item": "https://eastsea-kr.github.io/guides/holdem/coach-simulation.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과", "description": "홀덤 학습판에서 코치 추천만 그대로 따르면 봇을 이길 수 있을까? 코치 강도 5단계 × AI 강도 5단계, 조합마다 400~500판씩 시뮬레이션한 평균 순위와 우승률, 해석을 정리했습니다.", "image": "https://eastsea-kr.github.io/assets/og/holdem.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/holdem/coach-simulation.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/holdem/">텍사스 홀덤</a></div>
+      <header class="page">
+        <h1>코치 추천대로만 치면 이길까? 1만 판 시뮬레이션 결과</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p>"코치 추천대로만 치면 얼마나 이길까?" 개발 중에 이 질문에 답하려고, 게임 로직을 화면 없이 돌아가는 시뮬레이터로 옮겨 <b>코치 추천만 그대로 따르는 플레이어</b>를 봇들과 반복해서 대결시켰습니다. 코치 강도 5단계 × AI 강도 5단계, 25가지 조합을 조합마다 400~500판씩, 모두 1만 판 넘게 돌린 결과입니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#setup">실험 조건</a></li>
+          <li><a href="#table">결과 표</a></li>
+          <li><a href="#summary">코치 강도별 평균</a></li>
+          <li><a href="#read">해석</a></li>
+          <li><a href="#use">학습판에 적용하기</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="setup">실험 조건</h2>
+      <ul>
+        <li>5인 게임, 시작 칩 2500, 블라인드 1/2, 딜러 2바퀴마다 블라인드 2배</li>
+        <li>봇 4명의 성향은 판마다 무작위</li>
+        <li>코치 추천 행동과 금액을 매 순간 그대로 따름 (사람이 중간에 판단을 바꾸는 경우는 반영하지 않음)</li>
+        <li>코치의 승률 계산은 1,500번(실제 화면의 분석 탭은 2,500번이라 조금 더 정확)</li>
+        <li><b>대조군:</b> 같은 AI 강도의 밸런스형 봇이 그 자리에서 친 경우</li>
+        <li>평가 지표: <b>평균 순위</b>(5명 중 몇 등으로 끝났는지, 낮을수록 좋음, 기준선 3.0)와 <b>우승률</b>(기준선 20%)</li>
+      </ul>
+
+      <h2 id="table">결과 표</h2>
+      <p>각 칸은 <b>평균 순위 (우승률)</b>입니다. 한 칸의 오차는 평균 순위 ±0.07, 우승률 ±2%p 안팎입니다.</p>
+      <table>
+        <thead><tr><th>코치 \ AI</th><th>입문</th><th>초급</th><th>중급</th><th>고급</th><th>고수</th></tr></thead>
+        <tbody>
+          <tr><td>안전</td><td>2.44 (18.0%)</td><td>2.51 (20.0%)</td><td><b>2.68</b> (20.3%)</td><td>2.83 (21.3%)</td><td><b>2.81</b> (18.8%)</td></tr>
+          <tr><td>신중</td><td><b>2.36</b> (24.5%)</td><td><b>2.50</b> (26.5%)</td><td>2.75 (24.0%)</td><td><b>2.70</b> (27.3%)</td><td>2.90 (22.0%)</td></tr>
+          <tr><td>표준</td><td>2.49 (22.6%)</td><td>2.61 (28.2%)</td><td>2.79 (24.3%)</td><td>2.85 (22.3%)</td><td>2.85 (27.5%)</td></tr>
+          <tr><td>적극</td><td>2.60 (26.0%)</td><td>2.78 (26.8%)</td><td>2.89 (23.0%)</td><td>3.06 (20.5%)</td><td>3.07 (23.8%)</td></tr>
+          <tr><td>공격</td><td>2.72 (23.2%)</td><td>2.75 (24.6%)</td><td>3.10 (22.8%)</td><td>3.18 (22.3%)</td><td>3.08 (23.3%)</td></tr>
+          <tr><td>대조군(봇)</td><td>2.85 (23.5%)</td><td>2.82 (22.5%)</td><td>2.87 (25.3%)</td><td>2.85 (24.3%)</td><td>2.95 (18.8%)</td></tr>
+        </tbody>
+      </table>
+      <p>굵은 숫자는 AI 강도별 평균 순위 1위입니다.</p>
+
+      <h2 id="summary">코치 강도별 평균</h2>
+      <p>칸 하나보다 다섯 AI 강도의 평균을 보는 편이 안정적입니다.</p>
+      <table>
+        <thead><tr><th>코치 강도</th><th>평균 순위</th><th>우승률</th></tr></thead>
+        <tbody>
+          <tr><td>안전</td><td>2.65</td><td>19.7%</td></tr>
+          <tr><td>신중</td><td><b>2.64</b></td><td>24.9%</td></tr>
+          <tr><td>표준</td><td>2.72</td><td><b>25.0%</b></td></tr>
+          <tr><td>적극</td><td>2.88</td><td>24.0%</td></tr>
+          <tr><td>공격</td><td>2.97</td><td>23.2%</td></tr>
+          <tr><td>대조군</td><td>2.87</td><td>22.9%</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="read">해석</h2>
+      <ul>
+        <li><b>신중이 가장 안정적입니다.</b> AI 다섯 단계 중 세 곳에서 평균 순위 1위이고, 나머지도 근소한 2위입니다. 우승률도 약 25%로 최상위권입니다.</li>
+        <li><b>안전은 순위는 좋은데 우승률이 낮습니다(약 20%).</b> 너무 조심해서 살아남기는 잘하지만 1등은 잘 못 합니다.</li>
+        <li><b>기본값인 표준은 신중과 거의 비슷합니다.</b> 평균 순위 차이 0.08은 오차 경계선입니다.</li>
+        <li><b>적극과 공격은 대조군과 같거나 나쁩니다.</b> 느슨하게 많이 따라가는 방식은 어느 AI 강도에서도 이득이 없었습니다. 코치 강도가 높을수록 칩 변동이 커져 게임도 빨리 끝났습니다.</li>
+        <li><b>AI가 강해질수록 코치의 이점이 줄어듭니다.</b> 신중의 대조군 대비 순위 이득이 AI 입문부터 고수까지 차례로 0.50 → 0.33 → 0.12 → 0.15 → 0.05였습니다. 고급·고수 봇을 상대로는 코치 추천만 따라서는 봇과 거의 차이가 없습니다.</li>
+      </ul>
+      <p>즉 코치는 "봇 평균보다 약간 나은 수준"이고, 강한 봇을 이기려면 코치의 숫자를 바탕으로 <b>상대 성향과 베팅 크기를 읽는 판단</b>이 더해져야 합니다. 코치가 블러프를 하지 않고, 큰 베팅에 콜이 많은 편이라는 <a href="/guides/holdem/coach.html">약점</a>이 원인일 수 있습니다(이번 실험에서 따로 떼어 검증하지는 않았습니다).</p>
+
+      <h2 id="use">학습판에 적용하기</h2>
+      <ul>
+        <li>이기는 것이 목적이라면 게임 설정에서 <b>코치 강도를 신중</b>으로 두는 것을 고려해 볼 만합니다. 표준과 차이가 크지 않으니 그대로 두어도 손해는 거의 없습니다.</li>
+        <li>처음 배울 때는 AI 강도를 입문·초급으로 두고 코치를 따라 치며 흐름을 익히고, 익숙해지면 AI 강도를 올려 코치와 다른 판단을 시도해 보세요.</li>
+        <li>코치와 다르게 친 핸드는 복기에서 결과를 확인하면 좋은 공부가 됩니다.</li>
+      </ul>
+
+      <div class="note"><b>안내:</b> 홀덤 학습판은 규칙과 확률을 익히기 위한 교육용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/holdem/">홀덤 학습판 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/holdem/equity.html">승률(에퀴티)은 어떻게 계산할까: 몬테카를로 시뮬레이션</a></li>
+          <li><a href="/guides/holdem/coach.html">코치 추천 읽는 법: 공평 몫, 밸류 베팅, 레이즈 기준</a></li>
+          <li><a href="/guides/holdem/bot-styles.html">상대 봇의 5가지 성향과 AI 강도</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
