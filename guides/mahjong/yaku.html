@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>리치 마작 역 정리: 1판 역부터 역만까지 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="마작 손패 분석기가 판정하는 리치 마작 역 목록. 1판·2판·3판·6판 역과 역만, 울었을 때 판수가 깎이는 역, 상황역, 더블 역만, 도라와 역의 관계.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/mahjong/yaku.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="리치 마작 역 정리: 1판 역부터 역만까지">
+<meta property="og:description" content="마작 손패 분석기가 판정하는 리치 마작 역 목록. 1판·2판·3판·6판 역과 역만, 울었을 때 판수가 깎이는 역, 상황역, 더블 역만, 도라와 역의 관계.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/mahjong/yaku.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "마작", "item": "https://eastsea-kr.github.io/guides/mahjong/"}, {"@type": "ListItem", "position": 4, "name": "리치 마작 역 정리: 1판 역부터 역만까지", "item": "https://eastsea-kr.github.io/guides/mahjong/yaku.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "리치 마작 역 정리: 1판 역부터 역만까지", "description": "마작 손패 분석기가 판정하는 리치 마작 역 목록. 1판·2판·3판·6판 역과 역만, 울었을 때 판수가 깎이는 역, 상황역, 더블 역만, 도라와 역의 관계.", "image": "https://eastsea-kr.github.io/assets/og/mahjong.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/mahjong/yaku.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/mahjong/">마작</a></div>
+      <header class="page">
+        <h1>리치 마작 역 정리: 1판 역부터 역만까지</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p class="lead">역(役)은 완성된 손이 점수를 받기 위한 조건입니다. 리치 마작은 역이 하나 이상 있어야 화료할 수 있고, 성립한 역의 판수를 모두 더해 점수를 계산합니다. 이 글은 분석기가 자동으로 판정하는 역을 판수별로 정리한 것입니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#basic">먼저 알아 둘 것</a></li>
+          <li><a href="#list">판수별 역 목록</a></li>
+          <li><a href="#open">울면 달라지는 역</a></li>
+          <li><a href="#situ">상황역은 직접 켜기</a></li>
+          <li><a href="#yakuman">역만과 더블 역만</a></li>
+          <li><a href="#dora">도라는 역이 아니다</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="basic">1. 먼저 알아 둘 것</h2>
+      <ul>
+        <li><b>멘젠</b>: 치·퐁·명깡으로 울지 않은 상태입니다. 안깡은 멘젠을 깨지 않습니다.</li>
+        <li><b>판(翻)</b>: 역의 크기 단위입니다. 여러 역이 겹치면 더합니다. 5판부터는 부수와 상관없이 만관 이상입니다.</li>
+        <li>한 손을 여러 방식으로 나눌 수 있으면, 분석기는 점수가 가장 높은 해석을 택합니다.</li>
+      </ul>
+
+      <h2 id="list">2. 판수별 역 목록</h2>
+      <h3>1판</h3>
+      <table>
+        <thead><tr><th>역</th><th>조건</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>리치</td><td>멘젠으로 텐파이를 선언</td><td>멘젠만</td></tr>
+          <tr><td>멘젠쯔모</td><td>멘젠으로 직접 뽑아 완성</td><td>멘젠만</td></tr>
+          <tr><td>탄야오</td><td>2~8 숫자패만 사용</td><td>울어도 1판 (쿠이탕)</td></tr>
+          <tr><td>핀후</td><td>세트 4개가 모두 슌쯔, 머리가 역패가 아니고 양면 대기</td><td>멘젠만</td></tr>
+          <tr><td>이페이코</td><td>같은 슌쯔 2개</td><td>멘젠만</td></tr>
+          <tr><td>역패</td><td>삼원패(백·발·중), 판 바람, 자리 바람 커쯔</td><td>울어도 1판, 더블 바람은 2판</td></tr>
+          <tr><td>일발·영상개화·창깡·해저로월·하저로어</td><td>특정 상황에서 완성 (직접 켜기)</td><td>상황역</td></tr>
+        </tbody>
+      </table>
+      <h3>2판</h3>
+      <table>
+        <thead><tr><th>역</th><th>조건</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>더블리치</td><td>첫 순번에 리치</td><td>멘젠만, 리치 대신</td></tr>
+          <tr><td>치토이츠</td><td>서로 다른 짝 7개</td><td>멘젠만, 25부 고정</td></tr>
+          <tr><td>삼색동순</td><td>만·통·삭 같은 숫자 슌쯔</td><td>울면 1판</td></tr>
+          <tr><td>일기통관</td><td>한 종류 123·456·789</td><td>울면 1판</td></tr>
+          <tr><td>찬타</td><td>모든 세트와 머리에 1·9 또는 자패</td><td>울면 1판</td></tr>
+          <tr><td>토이토이</td><td>세트 4개가 모두 커쯔</td><td></td></tr>
+          <tr><td>삼암각</td><td>울지 않은 커쯔 3개</td><td></td></tr>
+          <tr><td>삼색동각</td><td>만·통·삭 같은 숫자 커쯔</td><td></td></tr>
+          <tr><td>삼깡즈</td><td>깡 3개</td><td></td></tr>
+          <tr><td>혼노두</td><td>1·9와 자패만 사용</td><td></td></tr>
+          <tr><td>소삼원</td><td>삼원패 커쯔 2개 + 삼원패 머리</td><td>역패 2판은 따로 붙음</td></tr>
+        </tbody>
+      </table>
+      <h3>3판</h3>
+      <table>
+        <thead><tr><th>역</th><th>조건</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>량페코</td><td>이페이코 2개</td><td>멘젠만</td></tr>
+          <tr><td>준찬타</td><td>모든 세트와 머리에 1·9 (자패 없이)</td><td>울면 2판</td></tr>
+          <tr><td>혼일색</td><td>한 종류 숫자패 + 자패</td><td>울면 2판</td></tr>
+        </tbody>
+      </table>
+      <h3>6판</h3>
+      <table>
+        <thead><tr><th>역</th><th>조건</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>청일색</td><td>한 종류 숫자패만</td><td>울면 5판</td></tr>
+        </tbody>
+      </table>
+      <h3>역만</h3>
+      <table>
+        <thead><tr><th>역</th><th>조건</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>국사무쌍</td><td>1·9·자패 13종</td><td>13면 대기는 2배</td></tr>
+          <tr><td>대삼원</td><td>백·발·중 커쯔 3개</td><td></td></tr>
+          <tr><td>사암각</td><td>울지 않은 커쯔 4개</td><td>단기 대기는 2배</td></tr>
+          <tr><td>자일색</td><td>자패만</td><td></td></tr>
+          <tr><td>청노두</td><td>1·9 숫자패만</td><td></td></tr>
+          <tr><td>녹일색</td><td>초록 패(23468삭·발)만</td><td></td></tr>
+          <tr><td>소사희</td><td>바람 커쯔 3개 + 바람 머리</td><td></td></tr>
+          <tr><td>대사희</td><td>바람 커쯔 4개</td><td>2배</td></tr>
+          <tr><td>사깡즈</td><td>깡 4개</td><td></td></tr>
+          <tr><td>구련보등</td><td>한 종류 1112345678999 + 1장</td><td>9면 대기(순정)는 2배</td></tr>
+          <tr><td>천화·지화</td><td>배패 그대로, 첫 쯔모로 완성</td><td>상황역</td></tr>
+        </tbody>
+      </table>
+
+      <p><b>소삼원</b>은 삼원패 커쯔 두 개의 역패 2판이 따로 붙으므로 실제로는 최소 4판 손이 됩니다. 테스트 모드의 "소삼원 완성" 예시에서는 찬타와 혼일색까지 겹쳐 9판(배만)이 나옵니다.</p>
+
+      <h2 id="open">3. 울면 달라지는 역</h2>
+      <p>울면 아예 사라지는 역(리치, 멘젠쯔모, 핀후, 이페이코, 량페코, 치토이츠)과 1판 깎이는 역(삼색동순, 일기통관, 찬타, 준찬타, 혼일색, 청일색)이 있습니다. 탄야오는 울어도 1판이 유지되는 규칙(쿠이탕)으로 계산합니다. 테스트 모드의 "쿠이탕" 예시에서 확인할 수 있습니다.</p>
+
+      <h2 id="situ">4. 상황역은 직접 켜기</h2>
+      <p>더블리치, 일발, 영상개화, 창깡, 해저로월, 하저로어, 천화, 지화는 패 모양만으로 알 수 없는 역입니다. 완성 후 <b>화료 옵션</b>에서 해당 스위치를 켜야 점수에 들어갑니다. 더블리치는 리치 대신 2판으로 계산됩니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-complete.webp" alt="화료 옵션 카드의 상황역 스위치" loading="lazy" width="760">
+        <figcaption>상황역은 화료 옵션에서 직접 켭니다</figcaption>
+      </figure>
+
+      <h2 id="yakuman">5. 역만과 더블 역만</h2>
+      <p>역만은 판수와 상관없이 최고 점수(자 32,000점, 오야 48,000점)입니다. 일반 역의 판수 합이 13판 이상이어도 역만으로 계산합니다. 마작 룰 카드에서 <b>2배역 인정</b>을 켜면 대사희, 국사무쌍 13면 대기, 사암각 단기, 순정 구련보등은 역만 두 배가 됩니다. 끄면 모두 보통 역만입니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-score.webp" alt="대삼원 역만 점수 표시" loading="lazy" width="760">
+        <figcaption>대삼원은 역만이라 판수 대신 "역만"으로 표시됩니다</figcaption>
+      </figure>
+
+      <h2 id="dora">6. 도라는 역이 아니다</h2>
+      <p>도라는 한 장마다 1판을 더해 주지만 역이 아닙니다. 다른 역이 하나도 없으면 도라가 아무리 많아도 화료할 수 없습니다. 분석기는 이런 손을 "아직 역이 없어요"로 알려 주고, 멘젠이면 리치로 역을 만들 수 있다고 안내합니다.</p>
+
+      <div class="note"><b>안내:</b> 마작 손패 분석기는 리치 마작의 규칙과 점수 계산을 익히기 위한 학습용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/mahjong/">마작 손패 분석기 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/mahjong/discard.html">추천 버릴 패 읽는 법: 순위가 정해지는 네 가지 기준</a></li>
+          <li><a href="/guides/mahjong/scoring.html">판과 부로 점수 계산하기: 부수 세는 법과 지불 금액</a></li>
+          <li><a href="/guides/mahjong/melds.html">울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
