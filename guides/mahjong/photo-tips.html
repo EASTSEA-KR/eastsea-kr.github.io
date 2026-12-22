@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="마작 손패 분석기의 사진 인식 정확도를 높이는 방법. 촬영 각도와 조명, 인식 영역 지정, 울음 구역 함께 인식, 밝기 보정 세 가지 모드, 틀린 패 고치기.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/mahjong/photo-tips.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정">
+<meta property="og:description" content="마작 손패 분석기의 사진 인식 정확도를 높이는 방법. 촬영 각도와 조명, 인식 영역 지정, 울음 구역 함께 인식, 밝기 보정 세 가지 모드, 틀린 패 고치기.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/mahjong/photo-tips.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "마작", "item": "https://eastsea-kr.github.io/guides/mahjong/"}, {"@type": "ListItem", "position": 4, "name": "손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정", "item": "https://eastsea-kr.github.io/guides/mahjong/photo-tips.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정", "description": "마작 손패 분석기의 사진 인식 정확도를 높이는 방법. 촬영 각도와 조명, 인식 영역 지정, 울음 구역 함께 인식, 밝기 보정 세 가지 모드, 틀린 패 고치기.", "image": "https://eastsea-kr.github.io/assets/og/mahjong.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/mahjong/photo-tips.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/mahjong/">마작</a></div>
+      <header class="page">
+        <h1>손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p class="lead">분석기는 사진 속 마작패를 기기 안에서 인공지능 모델로 찾아냅니다. 모델이 패 38종을 구분하도록 학습되어 있어 보통 사진은 잘 읽지만, 패가 작게 찍히거나 어두우면 틀리는 경우가 생깁니다. 아래 요령을 지키면 대부분 한 번에 맞게 읽힙니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#how">인식은 어디서, 어떻게 이루어지나</a></li>
+          <li><a href="#shoot">찍을 때의 요령</a></li>
+          <li><a href="#region">인식할 영역을 좁게 지정하기</a></li>
+          <li><a href="#bright">밝기 보정 세 가지</a></li>
+          <li><a href="#fix">틀린 패 고치기</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="how">1. 인식은 어디서, 어떻게 이루어지나</h2>
+      <p>사진은 서버로 올라가지 않습니다. 처음 페이지를 열 때 약 43MB 크기의 인식 모델을 내려받고, 그 뒤로는 브라우저 안에서 바로 계산합니다. 손패 인식 카드 제목 옆에 "사진인식 모듈 로딩중"이 보이면 아직 모델을 받는 중이니 잠시 기다려 주세요. 한 번 받은 뒤에는 브라우저 캐시 덕분에 다음 방문이 빨라집니다.</p>
+      <p>모델은 사진을 가로세로 640픽셀 크기로 줄여서 봅니다. 그래서 사진 전체에 패가 작게 들어가면 한 장 한 장이 몇 픽셀밖에 안 되어 틀리기 쉽습니다. 다음에 설명할 <b>영역 지정</b>이 중요한 이유입니다.</p>
+
+      <h2 id="shoot">2. 찍을 때의 요령</h2>
+      <ul>
+        <li><b>정면에 가깝게</b> 찍습니다. 비스듬하면 앞쪽 패와 뒤쪽 패 크기가 달라지고, 옆면이 보여 다른 패로 읽힐 수 있습니다.</li>
+        <li><b>패 그림이 위로 오게</b> 둡니다. 거꾸로 된 패도 어느 정도 읽지만, 똑바른 쪽이 정확합니다.</li>
+        <li><b>그림자와 반사</b>를 피합니다. 조명이 패 표면에 반사되어 하얗게 날아가면 숫자 무늬가 사라집니다.</li>
+        <li>손패와 울음패를 <b>한 장에 같이</b> 찍어도 됩니다. 영역을 따로 지정할 수 있습니다.</li>
+      </ul>
+
+      <h2 id="region">3. 인식할 영역을 좁게 지정하기</h2>
+      <p>사진을 고르면 인식 영역 화면이 뜹니다. 파란 네모가 손패, 주황 네모가 울음 구역입니다. 네모 안쪽을 끌면 옮겨지고, 둥근 모서리를 끌면 크기가 바뀝니다. 위쪽의 손패·울음 버튼으로 어느 네모를 고칠지 고를 수 있습니다.</p>
+      <p>요령은 <b>패만 꽉 차게, 여백 없이</b> 맞추는 것입니다. 네모가 좁을수록 그 부분이 크게 확대되어 모델에 들어가므로 정확도가 올라갑니다. 울음패가 없다면 <b>울음 영역도 함께 인식</b>을 꺼 두세요. 빈 탁자를 울음패로 잘못 읽는 일을 막을 수 있습니다.</p>
+      <p>울음 구역에서 읽힌 패는 안깡 → 명깡 → 퐁 → 치 순서로 자동으로 세트가 묶입니다. 묶음이 이상하면 <a href="/guides/mahjong/melds.html">울음 구역 가이드</a>를 참고해 직접 고칠 수 있습니다.</p>
+
+      <h2 id="bright">4. 밝기 보정 세 가지</h2>
+      <p>어두운 실내에서 찍은 사진은 패 무늬가 뭉개져 인식률이 떨어집니다. 영역 화면 아래의 <b>밝기 보정</b>에서 고를 수 있습니다.</p>
+      <table>
+        <thead><tr><th>모드</th><th>동작</th><th>쓸 때</th></tr></thead>
+        <tbody>
+          <tr><td>끔</td><td>사진을 그대로 씁니다.</td><td>밝고 선명한 사진</td></tr>
+          <tr><td>자동 (어두울 때만)</td><td>평균 밝기가 기준(255 중 125)보다 어두울 때만 밝기를 끌어올리고, 충분히 밝으면 손대지 않습니다.</td><td>대부분의 경우 (기본값으로 두면 됨)</td></tr>
+          <tr><td>강하게</td><td>더 크게 밝힙니다.</td><td>자동으로도 인식이 안 되는 아주 어두운 사진</td></tr>
+        </tbody>
+      </table>
+      <p>보정은 색은 그대로 두고 밝기에만 감마 곡선을 적용합니다. 미리보기에 모델이 보게 될 밝기가 표시되니, 무늬가 잘 보이는지 확인하고 인식을 누르면 됩니다.</p>
+
+      <h2 id="fix">5. 틀린 패 고치기</h2>
+      <p>인식 결과는 <b>현재 손패</b>와 <b>울음 구역</b>에 들어갑니다. 틀린 패를 누르면 다른 패로 바꿀 수 있고, 빠진 패는 추가할 수 있습니다. 자주 헷갈리는 패는 1삭(새 그림)과 다른 삭수, 백(빈 패)과 패 뒷면, 비슷한 통수 무늬입니다. 장수가 13장이나 14장이 아니면 분석이 시작되지 않으니, 카드 제목 옆의 장수 표시도 함께 확인해 주세요.</p>
+
+      <div class="note"><b>안내:</b> 마작 손패 분석기는 리치 마작의 규칙과 점수 계산을 익히기 위한 학습용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/mahjong/">마작 손패 분석기 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/mahjong/how-to-use.html">마작 손패 분석기 사용법: 사진 한 장으로 버릴 패와 점수 확인하기</a></li>
+          <li><a href="/guides/mahjong/shanten.html">샹텐·유효패·대기 쉽게 이해하기: 완성까지 몇 걸음 남았나</a></li>
+          <li><a href="/guides/mahjong/melds.html">울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
