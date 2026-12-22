@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계 - EASTSEA 웹 도구 모음</title>
+  <meta name="description" content="마작 손패 분석기의 울음 구역(치·퐁·깡) 사용법. 자동 세트 묶음 순서, 수동 추가와 삭제, 안깡과 명깡, 가깡, 멘젠 판정과 장수 계산.">
+  <link rel="canonical" href="https://eastsea-kr.github.io/guides/mahjong/melds.html">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5233953138321118"
+     crossorigin="anonymous"></script>
+<!-- seo:start -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EASTSEA 웹 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계">
+<meta property="og:description" content="마작 손패 분석기의 울음 구역(치·퐁·깡) 사용법. 자동 세트 묶음 순서, 수동 추가와 삭제, 안깡과 명깡, 가깡, 멘젠 판정과 장수 계산.">
+<meta property="og:url" content="https://eastsea-kr.github.io/guides/mahjong/melds.html">
+<meta property="og:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eastsea-kr.github.io/assets/og/mahjong.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://eastsea-kr.github.io/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://eastsea-kr.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "마작", "item": "https://eastsea-kr.github.io/guides/mahjong/"}, {"@type": "ListItem", "position": 4, "name": "울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계", "item": "https://eastsea-kr.github.io/guides/mahjong/melds.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계", "description": "마작 손패 분석기의 울음 구역(치·퐁·깡) 사용법. 자동 세트 묶음 순서, 수동 추가와 삭제, 안깡과 명깡, 가깡, 멘젠 판정과 장수 계산.", "image": "https://eastsea-kr.github.io/assets/og/mahjong.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ko", "author": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "publisher": {"@type": "Organization", "name": "EASTSEA", "url": "https://eastsea-kr.github.io/"}, "mainEntityOfPage": "https://eastsea-kr.github.io/guides/mahjong/melds.html"}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="사이트 메뉴">
+    <a class="brand" href="/">EASTSEA 웹 도구</a>
+    <div class="links">
+      <a href="/">도구</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/updates.html">업데이트</a>
+    </div>
+  </nav>
+
+
+  <main>
+    <article>
+      <div class="crumbs"><a href="/">홈</a> › <a href="/guides/">가이드</a> › <a href="/guides/mahjong/">마작</a></div>
+      <header class="page">
+        <h1>울음 구역 쓰는 법: 치·퐁·깡 입력과 멘젠의 관계</h1>
+        <p class="meta">작성 2026-12-22 · 수정 2026-12-22 · EASTSEA</p>
+      </header>
+
+      <p class="lead">치·퐁·깡으로 다른 사람의 패를 가져와 만든 세트는 손패와 따로 옆에 내려놓습니다. 분석기에서는 이 세트를 <b>울음 구역</b>에 넣습니다. 울음 세트는 멘젠 여부, 역, 부수가 모두 달라지기 때문에 정확히 넣어야 점수가 맞습니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <strong>목차</strong>
+        <ol>
+          <li><a href="#what">울음 구역이 하는 일</a></li>
+          <li><a href="#auto">사진에서 자동으로 묶기</a></li>
+          <li><a href="#manual">직접 추가하고 고치기</a></li>
+          <li><a href="#kan">깡의 종류</a></li>
+          <li><a href="#effect">울음이 계산에 주는 영향</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what">1. 울음 구역이 하는 일</h2>
+      <p>울음 구역에 세트를 넣으면 분석기는 그 세트를 이미 완성된 세트로 보고, 나머지 손패만으로 완성까지 몇 단계 남았는지 계산합니다. 세트 하나당 손패는 3장씩 줄어듭니다. 깡은 4장이지만 손패에서는 3장 몫으로 셉니다.</p>
+      <figure>
+        <img src="/guides/img/mahjong-melds.webp" alt="울음 구역에 안깡, 퐁, 명깡 세트가 들어간 모습" loading="lazy" width="760">
+        <figcaption>안깡 1삭, 동 퐁, 남 명깡. 각 세트 오른쪽에 종류와 삭제 버튼이 있습니다</figcaption>
+      </figure>
+
+      <h2 id="auto">2. 사진에서 자동으로 묶기</h2>
+      <p>사진의 주황 네모(울음 영역)에서 읽힌 패는 왼쪽부터 다음 순서로 세트를 찾아 묶습니다.</p>
+      <ol>
+        <li><b>안깡</b>: 양 끝이 뒷면이고 가운데 두 장이 같은 패</li>
+        <li><b>명깡</b>: 같은 패 4장</li>
+        <li><b>퐁</b>: 같은 패 3장</li>
+        <li><b>치</b>: 같은 종류의 이어진 숫자 3장</li>
+      </ol>
+      <p>이미 있는 퐁에 같은 패 한 장을 더하는 <b>가깡</b>은 퐁 세트와 합쳐 명깡으로 만듭니다. 세트로 묶이지 않고 남은 패는 미분류 패로 표시됩니다. <b>미분류 패 자동 묶기</b>를 다시 누르거나, 직접 세트로 지정하거나 지우면 됩니다.</p>
+
+      <h2 id="manual">3. 직접 추가하고 고치기</h2>
+      <ul>
+        <li><b>+ 세트 수동 추가</b>: 사진 없이 치·퐁·깡 세트를 골라 넣습니다.</li>
+        <li><b>삭제</b>: 세트 오른쪽 버튼으로 하나씩 지웁니다.</li>
+        <li><b>울음 전체 비우기</b>: 모든 세트를 지웁니다. 판이 바뀔 때는 게임 진행의 연장·턴넘기기 버튼이 알아서 비워 줍니다.</li>
+      </ul>
+      <p>한 번 확정한 세트는 사진을 다시 찍어도 유지되고, 새로 보이는 패만 미분류로 추가됩니다.</p>
+
+      <h2 id="kan">4. 깡의 종류</h2>
+      <table>
+        <thead><tr><th>종류</th><th>방법</th><th>멘젠</th><th>부수 (2~8 / 1·9·자패)</th></tr></thead>
+        <tbody>
+          <tr><td>안깡</td><td>내 손에서 같은 패 4장을 모아 선언</td><td>유지</td><td>16 / 32</td></tr>
+          <tr><td>명깡 (대명깡)</td><td>내가 커쯔를 가지고 있을 때 남이 버린 넷째 장을 가져옴</td><td>깨짐</td><td>8 / 16</td></tr>
+          <tr><td>가깡</td><td>퐁한 세트에 넷째 장을 더함</td><td>깨짐 (이미 퐁)</td><td>8 / 16</td></tr>
+        </tbody>
+      </table>
+      <p>깡을 하면 영상패를 한 장 뽑습니다. 그 패로 완성하면 <b>영상개화</b>(1판)입니다. 다른 사람의 가깡 패로 론하면 <b>창깡</b>(1판)입니다. 둘 다 화료 옵션에서 켜 주세요.</p>
+
+      <h2 id="effect">5. 울음이 계산에 주는 영향</h2>
+      <ul>
+        <li><b>멘젠</b>: 치·퐁·명깡이 하나라도 있으면 멘젠이 아닙니다. 안깡만 있으면 멘젠이라 리치를 할 수 있습니다. 테스트 모드의 "안깡만 있는 멘젠" 예시가 이 경우입니다.</li>
+        <li><b>역</b>: 리치, 핀후, 멘젠쯔모 같은 멘젠 전용 역은 사라지고, 혼일색·청일색 등은 1판 깎입니다. 자세한 목록은 <a href="/guides/mahjong/yaku.html">역 정리</a>에 있습니다.</li>
+        <li><b>부수</b>: 퐁은 손 안에서 모은 커쯔의 절반, 명깡은 안깡의 절반입니다. 울고 론하면 멘젠 론 10부도 없습니다.</li>
+        <li><b>남은 장수</b>: 내 울음 세트에 보이는 패는 남은 장수 계산에서 빠집니다. 다른 사람의 울음 세트는 반영하지 않습니다.</li>
+      </ul>
+
+      <div class="note"><b>안내:</b> 마작 손패 분석기는 리치 마작의 규칙과 점수 계산을 익히기 위한 학습용 도구입니다. 실제 돈을 거는 게임에 쓰지 마세요.</div>
+      <p><a class="btn" href="/mahjong/">마작 손패 분석기 열기 →</a></p>
+
+      <section class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="/guides/mahjong/photo-tips.html">손패 사진 인식이 잘 되게 찍는 법: 영역 지정과 밝기 보정</a></li>
+          <li><a href="/guides/mahjong/yaku.html">리치 마작 역 정리: 1판 역부터 역만까지</a></li>
+          <li><a href="/guides/mahjong/scoring.html">판과 부로 점수 계산하기: 부수 세는 법과 지불 금액</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">
+    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
+    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
+    <p>© 2026 EASTSEA Web Tools</p>
+  </footer>
+
+</body>
+</html>
