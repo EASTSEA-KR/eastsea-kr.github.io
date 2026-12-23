@@ -46,8 +46,10 @@
   dds.forEach(function(d){
     d.addEventListener('toggle', function(){ if (d.open) dds.forEach(function(o){ if (o !== d) o.open = false; }); });
     if (hover) {
+      // 마우스가 있는 PC: 올리면 열리고 벗어나면 닫혀요. 제목을 눌러도 닫히지 않게 해요.
       d.addEventListener('mouseenter', function(){ d.open = true; });
       d.addEventListener('mouseleave', function(){ d.open = false; });
+      d.querySelector('summary').addEventListener('click', function(e){ e.preventDefault(); d.open = true; });
     }
   });
   document.addEventListener('click', function(e){ if (!e.target.closest('.site-nav details.dd')) dds.forEach(function(o){ o.open = false; }); });
