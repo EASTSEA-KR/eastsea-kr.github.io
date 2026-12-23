@@ -1,0 +1,56 @@
+<!-- 모든 페이지 공통 상단 메뉴: 이 파일만 고치면 전체에 반영돼요 -->
+<nav class="site-nav" aria-label="사이트 메뉴">
+  <a class="brand" href="/">EASTSEA 웹 도구</a>
+  <div class="links">
+    <details class="dd">
+      <summary>생산성</summary>
+      <div class="menu">
+        <a href="/ideaboard/">💡 아이디어 보드</a>
+        <a href="/guides/ideaboard/" class="sub">아이디어 보드 가이드</a>
+      </div>
+    </details>
+    <details class="dd">
+      <summary>홀덤</summary>
+      <div class="menu">
+        <a href="/holdem/">🃏 텍사스 홀덤 학습판</a>
+        <a href="/holdem/equity/">🃏 홀덤 승률 계산기</a>
+        <a href="/guides/holdem/" class="sub">홀덤 가이드</a>
+      </div>
+    </details>
+    <details class="dd">
+      <summary>마작</summary>
+      <div class="menu">
+        <a href="/mahjong/">🀄 마작 손패 분석기</a>
+        <a href="/mahjong/single/">🀄 마작 싱글 모드</a>
+        <a href="/mahjong/score/">🀄 마작 점수 계산기</a>
+        <a href="/guides/mahjong/" class="sub">마작 가이드</a>
+      </div>
+    </details>
+    <details class="dd">
+      <summary{% if page.url contains '/guides/' %} aria-current="page"{% endif %}>가이드</summary>
+      <div class="menu">
+        <a href="/guides/">전체 가이드</a>
+        <a href="/guides/ideaboard/">아이디어 보드</a>
+        <a href="/guides/holdem/">텍사스 홀덤</a>
+        <a href="/guides/mahjong/">마작</a>
+      </div>
+    </details>
+    <a href="/updates.html"{% if page.url == '/updates.html' %} aria-current="page"{% endif %}>업데이트</a>
+    <a href="/about.html"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>소개</a>
+  </div>
+</nav>
+<script>
+(function(){
+  var dds = document.querySelectorAll('.site-nav details.dd');
+  var hover = window.matchMedia && matchMedia('(hover: hover)').matches;
+  dds.forEach(function(d){
+    d.addEventListener('toggle', function(){ if (d.open) dds.forEach(function(o){ if (o !== d) o.open = false; }); });
+    if (hover) {
+      d.addEventListener('mouseenter', function(){ d.open = true; });
+      d.addEventListener('mouseleave', function(){ d.open = false; });
+    }
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.site-nav details.dd')) dds.forEach(function(o){ o.open = false; }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') dds.forEach(function(o){ o.open = false; }); });
+})();
+</script>
