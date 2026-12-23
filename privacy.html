@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -25,17 +27,7 @@
 </head>
 <body>
 
-  <nav class="site-nav" aria-label="사이트 메뉴">
-    <a class="brand" href="/">EASTSEA 웹 도구</a>
-    <div class="links">
-    <a href="/#productivity">생산성</a>
-    <a href="/#holdem">홀덤</a>
-    <a href="/#mahjong">마작</a>
-    <a href="/guides/">가이드</a>
-    <a href="/updates.html">업데이트</a>
-    <a href="/about.html">소개</a>
-    </div>
-  </nav>
+  {% include nav.html %}
 
   <header class="page">
     <h1>개인정보처리방침</h1>
@@ -83,11 +75,7 @@
     <p>EASTSEA Web Tools has no accounts and no server. Your work is stored only in your own browser and, if you connect it, in your own Google Drive. Idea Board requests only the <code>drive.file</code> scope, which lets it access only the files it creates (an "아이디어 보드" folder with board JSON files and a settings file) in order to save and load your boards. All requests go directly from your browser to Google; the access token is kept only in browser memory and is never sent to or stored by us. Data from Google Drive is never transferred, shared, or sold to anyone, and is not used for advertising or AI training. You can disconnect at any time from the app or from your Google Account's third-party access settings. Idea Board's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
   </main>
 
-  <footer class="site">
-    <p><a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">서비스 약관</a> · <a href="/about.html">소개</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdTzoqPiEjxGVJO906WvgI7X_ycBBbVMHytnN8HmXXnyXU58g/viewform?usp=header">문의하기</a></p>
-    <p>본 사이트는 회원가입을 요구하지 않으며, 방문자의 개인정보를 서버에 저장하지 않습니다. 서비스 개선 및 광고 게재를 위해 쿠키(Google AdSense 등)가 사용될 수 있습니다.</p>
-    <p>© 2026 EASTSEA Web Tools</p>
-  </footer>
+  {% include footer.html %}
 
 </body>
 </html>
