@@ -47,8 +47,11 @@
         <ol>
           <li><a href="#top5">먼저 외우면 좋은 5가지</a></li>
           <li><a href="#make">만들기와 고치기</a></li>
-          <li><a href="#select">선택과 이동</a></li>
-          <li><a href="#edit">편집</a></li>
+          <li><a href="#select">선택</a></li>
+          <li><a href="#link">선 잇기</a></li>
+          <li><a href="#arrange">옮기기와 정리</a></li>
+          <li><a href="#text">글자와 계층</a></li>
+          <li><a href="#edit">복사와 되돌리기</a></li>
           <li><a href="#view">화면 보기</a></li>
           <li><a href="#mouse">마우스 조작</a></li>
           <li><a href="#touch">휴대폰·태블릿 터치</a></li>
@@ -76,37 +79,60 @@
           <tr><td><kbd>Enter</kbd> · <kbd>F2</kbd> · 객체 더블클릭</td><td>내용 고치기 / 입력 끝내기</td></tr>
           <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>입력 중 줄 바꿈</td></tr>
           <tr><td>이미지 복사 후 <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>이미지 객체 만들기 (이미지 파일을 끌어다 놓아도 됨)</td></tr>
+          <tr><td><kbd>Delete</kbd></td><td>고른 객체나 선 삭제</td></tr>
         </tbody>
       </table>
 
-      <h2 id="select">선택과 이동</h2>
+      <h2 id="select">선택</h2>
       <table>
         <thead><tr><th>조작</th><th>하는 일</th></tr></thead>
         <tbody>
           <tr><td>방향키</td><td>그 방향에서 가장 가까운 객체로 선택 이동</td></tr>
-          <tr><td><kbd>Ctrl</kbd>+방향키</td><td>고른 객체를 10px 옮기기</td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+방향키</td><td>1px씩 세밀하게 옮기기</td></tr>
           <tr><td><kbd>Shift</kbd>+클릭</td><td>선택에 더하기·빼기</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+클릭</td><td>선으로 이어진 객체를 모두 선택 (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+클릭은 지금 선택에 더하기). 누른 채 끌면 함께 옮겨집니다.</td></tr>
           <tr><td>빈 곳에서 끌기</td><td>사각형 안의 객체 모두 선택</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>모두 선택</td></tr>
-          <tr><td>객체 2개 선택 + <kbd>Space</kbd></td><td>두 객체를 선으로 연결 (이미 이어져 있으면 선 없애기)</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>선택 풀기 (집중 보기 중이면 집중 보기 끄기)</td></tr>
         </tbody>
       </table>
 
-      <h2 id="edit">편집</h2>
+      <h2 id="link">선 잇기</h2>
+      <table>
+        <thead><tr><th>조작</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td>객체 2개 선택 + <kbd>Space</kbd></td><td>두 객체를 선으로 연결 (이미 이어져 있으면 선 없애기)</td></tr>
+          <tr><td>선 더블클릭</td><td>관계 이름 적기</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="arrange">옮기기와 정리</h2>
+      <table>
+        <thead><tr><th>조작</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>+방향키</td><td>고른 객체를 10px 옮기기</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+방향키</td><td>1px씩 세밀하게 옮기기</td></tr>
+          <tr><td>8방향 점 끌기</td><td>크기 조절 (<kbd>Shift</kbd>: 1px 단위, 점 더블클릭: 내용에 맞추기)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>그룹 묶기 · 풀기</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>가지 접기 · 펼치기</td></tr>
+          <tr><td><kbd>F3</kbd></td><td>고정 · 고정 풀기 (끌고 있는 도중이나 플로팅 중에도 바로 멈춤)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="text">글자와 계층</h2>
+      <table>
+        <thead><tr><th>조작</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> · <kbd>I</kbd> · <kbd>U</kbd></td><td>굵게 · 기울임 · 밑줄</td></tr>
+          <tr><td><kbd>+</kbd> / <kbd>−</kbd></td><td>계층 숫자 올리기 · 내리기</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="edit">복사와 되돌리기</h2>
       <table>
         <thead><tr><th>조작</th><th>하는 일</th></tr></thead>
         <tbody>
           <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> · <kbd>X</kbd> · <kbd>V</kbd></td><td>복사 · 잘라내기 · 붙여넣기 (객체 사이의 선도 함께)</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> · <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>실행 취소 · 다시 실행</td></tr>
-          <tr><td><kbd>Delete</kbd></td><td>고른 객체나 선 삭제</td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> · <kbd>I</kbd> · <kbd>U</kbd></td><td>굵게 · 기울임 · 밑줄</td></tr>
-          <tr><td><kbd>+</kbd> / <kbd>−</kbd></td><td>계층 숫자 올리기 · 내리기</td></tr>
-          <tr><td>선 더블클릭</td><td>관계 이름 적기</td></tr>
-          <tr><td>8방향 점 끌기</td><td>크기 조절 (<kbd>Shift</kbd>: 1px 단위, 점 더블클릭: 내용에 맞추기)</td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td>그룹 묶기 · 풀기</td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td>가지 접기 · 펼치기</td></tr>
-          <tr><td><kbd>F3</kbd></td><td>고정 · 고정 풀기 (끌고 있는 도중이나 플로팅 중에도 바로 멈춤)</td></tr>
         </tbody>
       </table>
 
